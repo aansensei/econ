@@ -1,5 +1,6 @@
 window.CHAPTER910_DATA = {
   "version": 1,
+  "withdrawnNote": "On Dec 1 (Canvas announcement, 5:18pm) the professor said she will not ask Pool 9 Questions 16-19 on the quiz or on the upcoming exams. They stay in the source PDF but are not in the practice bank.",
   "title": "Ch 9/10 Potential Quiz and Module 3 Exam Answers",
   "instructions": "A subset of these questions will appear on the Chapter 9/10 Quiz.\nQuizzes are 30 minutes long and have 20 points.\nA (probably different) subset of these questions will also appear on the Module 3 Exam,\ntogether making up at least half the points on the Module 3 Exam (i.e. at least 25 out of\n50 points)\nYou should not expect either Quiz or Exam questions to appear in the same order as in\nthis document, nor should you expect the options for the answers to appear in the same\norder as in this document.\nThe remining 50% of Module 3 Exam questions will be rephrasing or recombination of\ntopics listed either in this document or the Ask Your Neighbor questions from class.\nQuestions are organized below into “pools” of similar questions; for each question it is\nshown how many points each of those questions would be worth should the question appear\non the exam.\nAnswers are included for non-numeric questions in this document, but you should not count\non being able to memorize an answer key for the exam, and you will not be allowed\naccess to notes during the exam. You are strongly encouraged to form study groups to\nprepare for the exam, and you are encouraged to ask Gwen if you don’t understand any\nconcepts that are in this study sheet.",
   "source": {
@@ -2337,6 +2338,7 @@ window.CHAPTER910_DATA = {
     },
     {
       "id": "c910p9_16",
+      "withdrawn": true,
       "pool": 9,
       "number": 16,
       "page": 21,
@@ -2354,6 +2356,7 @@ window.CHAPTER910_DATA = {
     },
     {
       "id": "c910p9_17",
+      "withdrawn": true,
       "pool": 9,
       "number": 17,
       "page": 22,
@@ -2372,6 +2375,7 @@ window.CHAPTER910_DATA = {
     },
     {
       "id": "c910p9_18",
+      "withdrawn": true,
       "pool": 9,
       "number": 18,
       "page": 22,
@@ -2404,6 +2408,7 @@ window.CHAPTER910_DATA = {
     },
     {
       "id": "c910p9_19",
+      "withdrawn": true,
       "pool": 9,
       "number": 19,
       "page": 22,

@@ -12,7 +12,7 @@ function load(hash='#review',random=Math.random){
  vm.runInContext(main.slice(0,end)+'globalThis.testAPI={selectedQuestions,show,check,start,submit,card,getState:()=>state};'+main.slice(end),context);
  return {api:context.testAPI,data:JSON.parse(JSON.stringify(context.window.CHAPTER910_DATA)),node,location:context.location,timers};
 }
-let model=load('#review',()=>0);const data=model.data,questions=data.questions;
+let model=load('#review',()=>0);const data=model.data,questions=data.questions,active=questions.filter(q=>!q.withdrawn);
 
 // Answer keys transcribed by eye from the rendered PDF pages (bold option in each bracket, or the Answer line).
 const WORD={I:'an increase',D:'a decrease',N:'no change',A:'an ambiguous-change'},w=s=>s.split('').map(x=>WORD[x]);
@@ -45,10 +45,12 @@ for(let page=1;page<=22;page++)assert(fs.existsSync(path.join(root,'chapter910-a
 
 // question bank shape
 assert.equal(questions.length,59);assert.equal(new Set(questions.map(q=>q.id)).size,59);assert.deepEqual(questions.map(q=>q.id),audit.questionIds);
-const sizes={1:3,2:2,3:2,4:16,5:9,6:2,7:4,8:2,9:19},worth={1:2,2:3,3:3,4:2,5:1,6:2,7:2,8:2,9:1};
+// Pool 9 Questions 16-19 were withdrawn by the professor on Dec 1 (Canvas announcement); they stay in the source PDF but not in the bank.
+assert.deepEqual(questions.filter(q=>q.withdrawn).map(q=>q.id),['c910p9_16','c910p9_17','c910p9_18','c910p9_19']);assert(data.withdrawnNote.includes('16-19'));
+const sizes={1:3,2:2,3:2,4:16,5:9,6:2,7:4,8:2,9:15},worth={1:2,2:3,3:3,4:2,5:1,6:2,7:2,8:2,9:1};
 assert.equal(data.pools.length,9);
-for(const pool of data.pools){const items=questions.filter(q=>q.pool===pool.id);assert.equal(items.length,sizes[pool.id],'pool '+pool.id);assert.deepEqual(items.map(q=>q.number),items.map((_,i)=>i+1));assert.equal(pool.pts,worth[pool.id]);assert(items.every(q=>q.pts===worth[pool.id]));}
-assert.equal(questions.reduce((n,q)=>n+q.pts,0),94);
+for(const pool of data.pools){const items=active.filter(q=>q.pool===pool.id);assert.equal(items.length,sizes[pool.id],'pool '+pool.id);assert.deepEqual(items.map(q=>q.number),items.map((_,i)=>i+1));assert.equal(pool.pts,worth[pool.id]);assert(items.every(q=>q.pts===worth[pool.id]));}
+assert.equal(active.length,55);assert.equal(active.reduce((n,q)=>n+q.pts,0),90);assert.equal(questions.reduce((n,q)=>n+q.pts,0),94);
 
 // every word of every page is carried by the title, instructions, pool headings and questions
 const normalize=text=>text.replace(/\s+/g,'');
@@ -84,16 +86,16 @@ for(const q of questions){
 
 // quiz draw: 20 points with the practice plan
 for(let trial=0;trial<200;trial++){
- const ids=core.draw(questions),items=questions.filter(q=>ids.includes(q.id)),count=p=>items.filter(q=>q.pool===p).length;
+ const ids=core.draw(active),items=active.filter(q=>ids.includes(q.id)),count=p=>items.filter(q=>q.pool===p).length;
  assert.equal(new Set(ids).size,ids.length);assert.deepEqual(ids,items.map(q=>q.id));assert.equal(items.reduce((n,q)=>n+q.pts,0),20);
  assert.deepEqual([count(1),count(2)+count(3),count(4),count(5),count(6),count(7),count(8),count(9)],[1,1,2,3,1,1,1,2]);
 }
 
 // UI
-assert(model.node('app').innerHTML.includes('59 câu'));assert(model.node('app').innerHTML.includes('0/94 điểm'));
+assert(model.node('app').innerHTML.includes('55 câu'));assert(model.node('app').innerHTML.includes('0/90 điểm'));
 const homeModel=load('');
-for(const label of ['Ch 9/10 Potential Quiz','id="s-total">59</div>','94 points in the bank','Review Mode','Quiz Mode','Review Mistakes','Original PDF'])assert(homeModel.node('app').innerHTML.includes(label),label);
-const shock=questions[3],mcq=questions.find(q=>q.type==='mcq'),state=model.api.getState();
+for(const label of ['Ch 9/10 Potential Quiz','id="s-total">55</div>','90 points in the bank','left out because the professor removed them','Review Mode','Quiz Mode','Review Mistakes','Original PDF'])assert(homeModel.node('app').innerHTML.includes(label),label);
+const shock=active[3],mcq=active.find(q=>q.type==='mcq'),state=model.api.getState();
 state.answers[shock.id]=shock.fields.map((f,i)=>i===0?(f.ans+1)%f.opts.length:f.ans);model.api.check(shock.id);
 assert(Math.abs(state.results[shock.id].points-3*7/8)<1e-9);assert(model.node('app').innerHTML.includes('Đúng một phần: 2.625/3 điểm'));
 state.answers[mcq.id]=mcq.ans;model.api.check(mcq.id);assert(model.node('app').innerHTML.includes('Đúng: 1/1 điểm'));
@@ -113,5 +115,5 @@ for(const id of quiz.ids){const q=questions.find(item=>item.id===id);quiz.answer
  const html=fs.readFileSync(path.join(root,'chapter910.html'),'utf8');
  for(const href of ['index.html','chapter6.html','chapter78.html','practice.html','midterm.html'])assert(html.includes('href="'+href+'"'),href);
  for(const file of ['chapter910.js','chapter910-data.js','midterm.css','chapter6.css'])assert(fs.existsSync(path.join(root,file)));
- console.log('PASS: Chapter 9/10 source wording and keys (59 questions, 164 keyed answers, 22 pages), grading, quiz draw, UI, storage isolation, navigation links.');
+ console.log('PASS: Chapter 9/10 source wording and keys (59 source questions with 164 keyed answers, 22 pages; 55 questions in the bank after the Dec 1 removal of Pool 9 Q16-19), grading, quiz draw, UI, storage isolation, navigation links.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
