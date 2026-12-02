@@ -94,12 +94,21 @@ for(let trial=0;trial<200;trial++){
 // UI
 assert(model.node('app').innerHTML.includes('55 câu'));assert(model.node('app').innerHTML.includes('0/90 điểm'));
 const homeModel=load('');
-for(const label of ['Ch 9/10 Potential Quiz','id="s-total">55</div>','90 points in the bank','left out because the professor removed them','Review Mode','Quiz Mode','Review Mistakes','Original PDF'])assert(homeModel.node('app').innerHTML.includes(label),label);
+for(const label of ['Ch 9/10 Potential Quiz','id="s-total">55</div>','90 points in the bank','left out because the professor removed them','Review Mode','Ôn theo Pool','Quiz Mode','Review Mistakes','Original PDF'])assert(homeModel.node('app').innerHTML.includes(label),label);
 const shock=active[3],mcq=active.find(q=>q.type==='mcq'),state=model.api.getState();
 state.answers[shock.id]=shock.fields.map((f,i)=>i===0?(f.ans+1)%f.opts.length:f.ans);model.api.check(shock.id);
 assert(Math.abs(state.results[shock.id].points-3*7/8)<1e-9);assert(model.node('app').innerHTML.includes('Đúng một phần: 2.625/3 điểm'));
 state.answers[mcq.id]=mcq.ans;model.api.check(mcq.id);assert(model.node('app').innerHTML.includes('Đúng: 1/1 điểm'));
 model=load('#mistakes');assert.equal(model.api.selectedQuestions().length,1);
+// Theo Pool view: unshuffled, grouped by pool in the order of the professor's answer file
+model=load('#pools',()=>0.99);
+const ids=()=>JSON.stringify(model.api.selectedQuestions().map(q=>q.id));
+assert.equal(ids(),JSON.stringify(active.map(q=>q.id)),'pools view keeps source order');
+const poolHtml=model.node('app').innerHTML;
+assert(poolHtml.includes('Ôn theo Pool'));assert(!poolHtml.includes('data-refresh'));assert(poolHtml.includes('id="pool-filter"'));
+let lastAt=-1;for(const pool of data.pools){const at=poolHtml.indexOf('<h2 class="pool-heading">'+pool.title);assert(at>lastAt,'pool heading order '+pool.id);lastAt=at;}
+model.api.getState().pool='9';assert.equal(ids(),JSON.stringify(active.filter(q=>q.pool===9).map(q=>q.id)));assert.equal(model.api.selectedQuestions().length,15);
+model.api.getState().pool='4';assert.equal(ids(),JSON.stringify(active.filter(q=>q.pool===4).map(q=>q.id)));assert.equal(model.api.selectedQuestions().length,16);
 model.api.show('source');assert(model.node('app').innerHTML.includes('The remining 50%'));assert.equal((model.node('app').innerHTML.match(/Trang gốc \d+/g)||[]).length,22);
 model.api.start();const quiz=model.api.getState().quiz;assert(Math.abs(quiz.deadline-Date.now()-1800000)<5000);
 for(const id of quiz.ids){const q=questions.find(item=>item.id===id);quiz.answers[id]=q.type==='mcq'?q.ans:q.fields.map(f=>f.ans);}
@@ -114,6 +123,7 @@ for(const id of quiz.ids){const q=questions.find(item=>item.id===id);quiz.answer
  for(const file of ['index.html','Econ302_Ch1-4_Quiz_Study.html','midterm.html','chapter6.html','chapter78.html','practice.html','cheatsheet.html'])assert(fs.readFileSync(path.join(root,file),'utf8').includes('href="chapter910.html"'),file+' links to Chapter 9/10');
  const html=fs.readFileSync(path.join(root,'chapter910.html'),'utf8');
  for(const href of ['index.html','chapter6.html','chapter78.html','practice.html','midterm.html'])assert(html.includes('href="'+href+'"'),href);
+ assert(html.includes('data-view="pools"'));assert(html.includes('chapter910.js?v=20261202.1')&&html.includes('chapter910-data.js?v=20261202.1'));
  for(const file of ['chapter910.js','chapter910-data.js','midterm.css','chapter6.css'])assert(fs.existsSync(path.join(root,file)));
  console.log('PASS: Chapter 9/10 source wording and keys (59 source questions with 164 keyed answers, 22 pages; 55 questions in the bank after the Dec 1 removal of Pool 9 Q16-19), grading, quiz draw, UI, storage isolation, navigation links.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
