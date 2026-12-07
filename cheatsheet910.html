@@ -208,7 +208,7 @@ $r_1=2\%$, $a=0.96$: $1+r_2=\dfrac{1.02}{0.96}=1.0625$, nên $r_2=6.25\%$. Vay 1
 <div class="scroll"><table>
 <tr><th>Collateral giảm</th><th>$c$</th><th>$c'$</th><th>$s$</th></tr>
 <tr><td>Lender</td><td class="down">giảm</td><td class="down">giảm</td><td class="up">tăng (ngược $c$)</td></tr>
-<tr><td>Borrower (câu gộp cả bound và unbound)</td><td class="down">giảm</td><td>ambiguous</td><td></td></tr>
+<tr><td>Borrowers (Pool 8)</td><td class="down">giảm</td><td>ambiguous (cô xác nhận qua mail 7/12)</td><td></td></tr>
 <tr><td>Bound borrower</td><td class="down">giảm một đổi một</td><td colspan="2">không đổi (mình suy, key chỉ cho câu gộp "borrowers")</td></tr>
 </table></div>
 <p>Collateral <b>tăng</b> thì đảo hết hướng. Key Pool 8 câu 1: borrowers $c$ tăng, $c'$ ambiguous, lenders $c$ và $c'$ tăng. Pool 9 câu 11: bound thì $c$ tăng một đổi một. Pool 9 câu 13: unbound thì $c$ và $c'$ cùng tăng.</p>
@@ -219,7 +219,7 @@ $r_1=2\%$, $a=0.96$: $1+r_2=\dfrac{1.02}{0.96}=1.0625$, nên $r_2=6.25\%$. Vay 1
 <ul>
 <li><b>Bound (constrained):</b> muốn vay <b>nhiều hơn $B$</b> nhưng bị chặn, nên đứng ở <b>góc</b> $c=(y-t)+B$ (chỗ budget line cắt thẳng xuống). Từ khoá trong đề: "bound", "constrained", "at the kink", "wish they could borrow more than the PV of collateral".</li>
 <li><b>Unbound:</b> điểm tối ưu nằm <b>trong</b> phần budget line còn dùng được, hạn mức $B$ không chạm tới. <b>Lender luôn unbound</b> (họ gửi tiền, không vay).</li>
-<li>Câu chỉ nói "borrowers" khi đổi collateral là <b>nhóm gộp</b> cả bound lẫn unbound (xem bảng ambiguous bên dưới).</li>
+<li>Câu nói "borrowers" khi đổi collateral: $c'$ ambiguous vì collateral đổi thì borrower <b>có thể vẫn bị kẹt hoặc thoát khỏi ràng buộc</b> (cô xác nhận qua mail 7/12).</li>
 </ul>
 <div class="scroll"><table>
 <tr><th>Cú sốc</th><th>Unbound (và lender): <b>giống Ch 9</b></th><th>Bound: bị kẹp ở góc</th></tr>
@@ -279,12 +279,12 @@ $r_1=2\%$, $a=0.96$: $1+r_2=\dfrac{1.02}{0.96}=1.0625$, nên $r_2=6.25\%$. Vay 1
 <tr><th>Tình huống</th><th>Chắc chắn</th><th>Ambiguous</th><th>Vì sao</th></tr>
 <tr><td>Bound borrower (bất kì cú sốc nào ở bảng trên)</td><td>mọi biến có hướng rõ</td><td>không có</td><td>kẹp ở góc, chỉ một lực</td></tr>
 <tr><td>Unbound hoặc lender, thuế tạm thời</td><td>$c,\ c',\ U$ không đổi, $s$ ngược chiều thuế</td><td>không có</td><td>Ch 9</td></tr>
-<tr><td>Collateral đổi, câu gộp "borrowers" (Pool 8 câu 1)</td><td>$c$ cùng chiều collateral</td><td><b>$c'$</b></td><td>gộp bound ($c'$ không đổi) với unbound ($c'$ đổi theo)</td></tr>
+<tr><td>Collateral đổi, câu gộp "borrowers" (Pool 8 câu 1)</td><td>$c$ cùng chiều collateral</td><td><b>$c'$</b></td><td>borrower có thể vẫn bound hoặc thoát khỏi ràng buộc, không biết trường hợp nào (mail của cô 7/12)</td></tr>
 <tr><td>Collateral đổi, lenders</td><td>$c$ và $c'$ cùng chiều collateral</td><td>không có</td><td>wealth thuần</td></tr>
 <tr><td>Asym info, borrower, cắt thuế tạm thời</td><td>$c$ tăng, $U$ tăng, và $\Delta s$ <b>nhỏ hơn mức cắt thuế</b> (vì $\Delta s=\Delta T-\Delta c$)</td><td><b>$c'$ và dấu của $s$</b></td><td>sub effect ($r_2\to r_1$ trên một khoảng vay) và income effect ngược chiều nhau ở $c'$</td></tr>
 <tr><td>Asym info, lender</td><td>không đổi ($s$ tăng)</td><td>không có</td><td>lender luôn nhận $r_1$, giống Ch 9</td></tr>
 </table></div>
-<div class="rule"><b>Quy tắc nhớ:</b> ambiguous chỉ xuất hiện khi (1) <b>hai lực ngược nhau</b> (sub vs income, ở asym info) hoặc (2) câu <b>gộp hai loại người</b> (bound với unbound). Bound thuần thì không có lực ngược, nên $c'$ ở limited commitment <b>có hướng</b>, còn $c'$ của borrower ở asym info thì <b>ambiguous</b>. Đây là chỗ hay lộn nhất.</div>
+<div class="rule"><b>Quy tắc nhớ:</b> ambiguous chỉ xuất hiện khi (1) <b>hai lực ngược nhau</b> (sub vs income, ở asym info) hoặc (2) <b>không biết borrower còn bị kẹt hay không</b> sau cú sốc (Pool 8, cô xác nhận qua mail 7/12). Bound thuần thì không có lực ngược, nên $c'$ ở limited commitment <b>có hướng</b>, còn $c'$ của borrower ở asym info thì <b>ambiguous</b>. Đây là chỗ hay lộn nhất.</div>
 
 <h3>Bản đồ ambiguous nhanh: cú sốc nào, model nào</h3>
 <div class="scroll"><table>
@@ -296,7 +296,7 @@ $r_1=2\%$, $a=0.96$: $1+r_2=\dfrac{1.02}{0.96}=1.0625$, nên $r_2=6.25\%$. Vay 1
 <div class="rule"><b>Bound borrower: vì sao cắt thuế thì $c'$ giảm, còn collateral tăng thì $c'$ không đổi?</b> (ví dụ $r=0$)<br>
 Cắt thuế 10: $c$ +10, kì sau thuế +10, nên $c'$ <b>−10</b>. Tiền được cắt phải trả bằng <b>thuế tương lai</b>.<br>
 Collateral tăng 10: vay thêm 10, $c$ +10. Kì sau nhà bán thêm 10, trả nợ thêm 10, nên $c'$ <b>không đổi</b>. Khoản vay thêm được trả bằng <b>chính phần giá nhà tăng</b>.<br>
-Câu "Borrowers" gộp khi collateral tăng: bound có $c'$ không đổi, unbound có $c'$ tăng, nên key ghi <b>$c'$ ambiguous</b> (không có một hướng đúng cho mọi borrower).<br>
+Câu "Borrowers" khi collateral tăng: key ghi <b>$c'$ ambiguous</b>. Cô xác nhận qua mail 7/12: borrowers <b>may or may not remain credit constrained</b>, nên $c'$ ambiguous: collateral tăng thì borrower có thể vẫn bị kẹt hoặc thoát khỏi ràng buộc, nên không có một hướng chắc chắn.<br>
 <b>Nhận model:</b> "borrow no more than the present value of ... collateral" là limited commitment. "imperfect information about the character of borrowers" hoặc $r_2$ là asym info.</div>
 
 <h3>So sánh ba mô hình (lộn asym với limited commitment thì xem bảng này)</h3>
@@ -403,7 +403,7 @@ Cô nói miệng displacement vượt reinstatement <b>từ thập niên 1990</b
 <li><b>Đổi vai khi $r$ tăng:</b> borrower không chắc còn là borrower, lender chắc giữ vai.</li>
 <li><b>PIH</b> là lý thuyết ($c$ mượt), không phải data. Data cho thấy $c$ đi theo thu nhập hơn mô hình dự đoán.</li>
 <li><b>Preference shift:</b> coi trọng $c'$ hơn thì MRS giảm, IC thoải hơn.</li>
-<li><b>Collateral:</b> câu gộp "borrowers" thì $c'$ ambiguous vì gộp hai loại: unbound ($c'$ đổi cùng chiều collateral) và bound ($c'$ không đổi). Không phải bound borrower tự có $c'$ ambiguous. Đừng khẳng định bound borrower có $c'$ giảm khi collateral tăng.</li>
+<li><b>Collateral:</b> câu "borrowers" thì $c'$ ambiguous. Cô xác nhận qua mail 7/12: borrowers <b>may or may not remain credit constrained</b>, nên $c'$ ambiguous. Câu riêng cho bound (Pool 9 câu 11) thì chọn $c$ tăng một đổi một.</li>
 </ul>
 </main>
 <footer>Cheatsheet dựa trên potential quiz Ch 9/10, Ask Your Neighbor Ch 10, Ch 10 Applications và lecture. Các quy tắc tổng quát là mô hình, không phải key chính thức của từng câu.</footer>
