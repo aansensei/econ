@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="midterm.css?v=20261012.2">
 <link rel="stylesheet" href="chapter6.css?v=20261022.2">
 <link rel="stylesheet" href="cheatsheet.css?v=20261112.1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="study-header">
@@ -18,176 +21,235 @@
 </div>
 <main class="cheat">
 <h1>Cheatsheet Chapter 9/10 (Module 3)</h1>
-<p class="muted">Công thức và quy tắc phải thuộc. Đề Midterm 2 không có equation sheet, nên coi như Module 3 cũng vậy.</p>
-<div class="rule"><b>Cô nói về tính toán (mail 6/12):</b> không chắc, nhưng các phép tính cô nhớ từ lecture hoặc practice là loại <b>đơn giản về discounting và chi phí vay ở period 1</b>. Nên phần 1 và phần 4 bên dưới là chỗ cần thuộc chắc. Còn lại chủ yếu là câu hỏi hướng (tăng, giảm, ambiguous).</div>
+<p class="muted">Công thức và quy tắc phải thuộc. Đề Midterm 2 không có equation sheet, nên coi như Module 3 cũng vậy. Công thức hiển thị bằng LaTeX (cần mạng để tải KaTeX, mất mạng thì vẫn đọc được dạng chữ).</p>
+<div class="rule"><b>Cô nói về tính toán (mail 6/12):</b> không chắc, nhưng các phép tính cô nhớ từ lecture hoặc practice là loại <b>đơn giản về discounting và chi phí vay ở period 1</b>. Nên mục 1 và mục 6 là chỗ cần thuộc chắc. Còn lại chủ yếu là câu hỏi hướng (tăng, giảm, ambiguous).</div>
 <nav class="jump" aria-label="Chuyển nhanh">
- <a href="#sym">Ký hiệu</a><a href="#f9">Công thức Ch 9</a><a href="#we">we đổi</a><a href="#r">Đổi r</a><a href="#f10">Ch 10 asym</a><a href="#lc">Limited commitment</a><a href="#fc">Forecaster</a><a href="#app">Applications</a><a href="#mistakes">Hay sai</a>
+ <a href="#sym">Ký hiệu</a><a href="#f9">Công thức Ch 9</a><a href="#shape">Shift, xoay, IC</a><a href="#se">Sub và Income</a><a href="#we">Cú sốc thuế</a><a href="#r">Đổi r</a><a href="#f10">Ch 10 asym</a><a href="#lc">Limited commitment</a><a href="#fc">Forecaster</a><a href="#app">Applications</a><a href="#mistakes">Hay sai</a>
 </nav>
 
 <h2 id="sym">0. Đọc đề: ký hiệu</h2>
 <div class="scroll"><table>
 <tr><th>Ký hiệu</th><th>Nghĩa</th></tr>
-<tr><td><code>y, y'</code></td><td>thu nhập kì 1 và kì 2</td></tr>
-<tr><td><code>t, t'</code></td><td>thuế kì 1 và kì 2. <code>y-t</code> là disposable income hôm nay</td></tr>
-<tr><td><code>c, c'</code></td><td>tiêu dùng hôm nay và tương lai. <b>c' ở trục dọc</b></td></tr>
-<tr><td><code>s</code></td><td>saving hôm nay. s âm nghĩa là đang vay</td></tr>
-<tr><td><code>E = (y-t, y'-t')</code></td><td>endowment point. Budget line luôn đi qua E</td></tr>
-<tr><td><code>we</code></td><td>lifetime wealth (present value của thu nhập khả dụng cả đời)</td></tr>
-<tr><td><code>r</code></td><td>lãi suất thực (Ch 9, thị trường hoàn hảo)</td></tr>
-<tr><td><code>r1, r2</code></td><td>Ch 10: r1 là lãi suất không rủi ro (lender nhận), r2 là lãi suất rủi ro (borrower trả)</td></tr>
-<tr><td><code>a</code></td><td>Ch 10: xác suất người vay trả nợ (tỉ lệ good borrowers)</td></tr>
-<tr><td><code>B</code></td><td>Ch 10 limited commitment: mức vay tối đa. Trong Pool 5 câu 1 thì <code>b</code> chỉ là một số tiền, không phải b ở Ch 6 hay Ch 8</td></tr>
+<tr><td>$y,\ y'$</td><td>thu nhập kì 1 và kì 2</td></tr>
+<tr><td>$t,\ t'$</td><td>thuế kì 1 và kì 2. $y-t$ là disposable income hôm nay</td></tr>
+<tr><td>$c,\ c'$</td><td>tiêu dùng hôm nay và tương lai. <b>$c'$ ở trục dọc</b></td></tr>
+<tr><td>$s$</td><td>saving hôm nay. $s<0$ nghĩa là đang vay</td></tr>
+<tr><td>$E=(y-t,\ y'-t')$</td><td>endowment point. Budget line luôn đi qua $E$</td></tr>
+<tr><td>$we$</td><td>lifetime wealth (present value của thu nhập khả dụng cả đời)</td></tr>
+<tr><td>$r$</td><td>lãi suất thực (Ch 9, thị trường hoàn hảo)</td></tr>
+<tr><td>$r_1,\ r_2$</td><td>Ch 10: $r_1$ là lãi suất không rủi ro (lender nhận), $r_2$ là lãi suất rủi ro (borrower trả)</td></tr>
+<tr><td>$a$</td><td>Ch 10: xác suất người vay trả nợ (tỉ lệ good borrowers)</td></tr>
+<tr><td>$B$</td><td>Ch 10 limited commitment: mức vay tối đa. Trong Pool 5 câu 1 thì $b$ chỉ là một số tiền, không phải $b$ ở Ch 6 hay Ch 8</td></tr>
 </table></div>
 
 <h2 id="f9">1. Chapter 9: công thức cốt lõi</h2>
 <div class="scroll"><table>
 <tr><th>Công thức</th><th>Dùng khi</th></tr>
-<tr><td><code>s = (y-t) - c</code></td><td>mọi câu hỏi về saving. Chỉ s phụ thuộc thuế hôm nay trực tiếp. Không đoán s, luôn tính bằng công thức này</td></tr>
-<tr><td><code>c' = (y'-t') + (1+r)s</code></td><td>nhận ra c' khi biết s. s âm thì c' nhỏ hơn y'-t'</td></tr>
-<tr><td><code>we = (y-t) + (y'-t')/(1+r)</code></td><td>xác định budget line dịch hay không. <b>Chia (1+r) để về hiện tại</b></td></tr>
-<tr><td><code>c + c'/(1+r) = we</code></td><td>lifetime budget constraint: PV tiêu dùng bằng PV thu nhập khả dụng (Pool 9 câu 9)</td></tr>
-<tr><td><code>c' = (1+r)(we - c)</code></td><td>phương trình budget line. <b>Độ dốc = -(1+r)</b>, điểm cắt trục c' là <code>(1+r)we</code>, cắt trục c là <code>we</code></td></tr>
-<tr><td>PV của x' = <code>x'/(1+r)</code>, giá trị tương lai của x = <code>x(1+r)</code></td><td>discounting. Trái phiếu 1 đô một kì hứa trả <code>(1+r)</code> (Pool 9 câu 2)</td></tr>
-<tr><td>Opportunity cost của c theo c' = <code>1+r</code></td><td>Pool 5 câu 2. Cũng là độ dốc budget line</td></tr>
-<tr><td>MRS = độ dốc IC = số c' chịu bỏ để có thêm 1 c</td><td>Pool 1. Coi trọng c hôm nay hơn: MRS tăng, IC <b>steeper</b>. Coi trọng c' hơn: MRS giảm, IC <b>flatter</b></td></tr>
-<tr><td>Borrower: <code>c > y-t</code> (s &lt; 0). Lender: <code>c &lt; y-t</code> (s &gt; 0)</td><td>Borrower ở bên phải E, lender ở bên trái E</td></tr>
+<tr><td>$s=(y-t)-c$</td><td>mọi câu hỏi về saving. Chỉ $s$ phụ thuộc thuế hôm nay trực tiếp. Không đoán $s$, luôn tính bằng công thức này</td></tr>
+<tr><td>$c'=(y'-t')+(1+r)\,s$</td><td>tìm $c'$ khi biết $s$. $s<0$ thì $c'$ nhỏ hơn $y'-t'$</td></tr>
+<tr><td>$we=(y-t)+\dfrac{y'-t'}{1+r}$</td><td>xác định budget line dịch hay không. <b>Chia $(1+r)$ để về hiện tại</b></td></tr>
+<tr><td>$c+\dfrac{c'}{1+r}=we$</td><td>lifetime budget constraint: PV tiêu dùng bằng PV thu nhập khả dụng (Pool 9 câu 9)</td></tr>
+<tr><td>$c'=(1+r)(we-c)$</td><td>phương trình budget line. <b>Độ dốc $=-(1+r)$</b>, cắt trục $c'$ tại $(1+r)\,we$, cắt trục $c$ tại $we$</td></tr>
+<tr><td>$PV(x')=\dfrac{x'}{1+r}$, $\quad FV(x)=x(1+r)$</td><td>discounting. Trái phiếu 1 đô một kì hứa trả $(1+r)$ (Pool 9 câu 2)</td></tr>
+<tr><td>Opportunity cost của $c$ theo $c'$ $=1+r$</td><td>Pool 5 câu 2. Cũng là độ dốc budget line</td></tr>
+<tr><td>$MRS=-\dfrac{\Delta c'}{\Delta c}\Big|_{U}$ = độ dốc IC (lấy giá trị dương)</td><td>số $c'$ chịu bỏ để có thêm 1 đơn vị $c$. Tối ưu: tiếp xúc, $MRS=1+r$</td></tr>
+<tr><td>Borrower: $c>y-t$ ($s<0$). Lender: $c\lt y-t$ ($s>0$)</td><td>Borrower ở bên phải $E$, lender ở bên trái $E$</td></tr>
 </table></div>
 <h3>Ví dụ số (kiểu cô cho)</h3>
-<div class="rule">Cho <code>y-t = 100</code>, <code>y'-t' = 110</code>, <code>r = 10%</code>.<br>
-<code>we = 100 + 110/1.1 = 200</code>. Budget line <code>c' = 1.1(200 - c) = 220 - 1.1c</code>. Cắt trục c tại 200, cắt trục c' tại 220.<br>
-Nếu chọn <code>c = 120</code>: <code>s = 100 - 120 = -20</code> (borrower), <code>c' = 110 + 1.1(-20) = 88</code>. Kiểm tra: <code>1.1(200-120) = 88</code>. Khớp.</div>
+<div class="rule">Cho $y-t=100$, $y'-t'=110$, $r=10\%$.<br>
+$we=100+\dfrac{110}{1.1}=200$. Budget line $c'=1.1(200-c)=220-1.1c$. Cắt trục $c$ tại 200, cắt trục $c'$ tại 220.<br>
+Nếu chọn $c=120$: $s=100-120=-20$ (borrower), $c'=110+1.1(-20)=88$. Kiểm tra: $1.1(200-120)=88$. Khớp.</div>
 <h3>Ngân sách chính phủ và Ricardian</h3>
 <div class="scroll"><table>
 <tr><th>Công thức hoặc quy tắc</th><th>Ghi chú</th></tr>
-<tr><td><code>PV(thuế) = PV(G)</code></td><td>ngân sách liên thời gian của chính phủ (Pool 5 câu 6)</td></tr>
-<tr><td>Government saving = <code>T - G</code>, private saving = <code>Y - T - C</code></td><td>Ricardian đúng thì hai cái đổi ngược chiều bằng nhau (Pool 5 câu 8, đáp án D)</td></tr>
-<tr><td>Cắt thuế <code>X</code> hôm nay thì năm sau tăng thuế <code>X(1+r)</code></td><td>ví dụ: cắt 1000, r = 2%, năm sau tăng 1020 (Pool 9 câu 6)</td></tr>
-<tr><td>Ricardian: G không đổi, chỉ đổi lịch thuế thì <b>c, c', U không đổi, chỉ s đổi</b></td><td>đúng khi hộ và chính phủ <b>vay cùng điều kiện</b> (AYN). Đổi <b>lượng</b> G thì có ảnh hưởng</td></tr>
+<tr><td>$PV(\text{thuế})=PV(G)$</td><td>ngân sách liên thời gian của chính phủ (Pool 5 câu 6)</td></tr>
+<tr><td>Government saving $=T-G$, private saving $=Y-T-C$</td><td>Ricardian đúng thì hai cái đổi ngược chiều bằng nhau (Pool 5 câu 8, đáp án D)</td></tr>
+<tr><td>Cắt thuế $X$ hôm nay thì năm sau tăng thuế $X(1+r)$</td><td>ví dụ: cắt 1000, $r=2\%$, năm sau tăng 1020 (Pool 9 câu 6)</td></tr>
+<tr><td>Ricardian: $G$ không đổi, chỉ đổi lịch thuế thì <b>$c,\ c',\ U$ không đổi, chỉ $s$ đổi</b></td><td>đúng khi hộ và chính phủ <b>vay cùng điều kiện</b> (AYN). Đổi <b>lượng</b> $G$ thì có ảnh hưởng</td></tr>
 </table></div>
 
-<h2 id="we">2. Cú sốc thuế hoặc thu nhập ở Ch 9 (Pool 4)</h2>
-<p><b>Bốn bước:</b> tính we đổi thế nào. we tăng thì c, c', U tăng. we giảm thì cả ba giảm. we không đổi thì cả ba không đổi. Rồi tính <code>s = (y-t) - c</code>.</p>
+<h2 id="shape">2. Budget line và IC: cái gì dịch, xoay, steeper, flatter</h2>
+<h3>Budget line</h3>
 <div class="scroll"><table>
-<tr><th>Đề nói</th><th>we</th></tr>
-<tr><td>"lifetime government expenditures unchanged" hoặc "lifetime disposable income unchanged"</td><td><b>Không đổi</b>. Chỉ s đổi, cùng chiều với y-t</td></tr>
+<tr><th>Cú sốc</th><th>Budget line</th><th>Chi tiết</th></tr>
+<tr><td>$we$ đổi (thu nhập, thuế, $G$ đổi <b>mức</b>)</td><td><b>Dịch song song</b></td><td>độ dốc $-(1+r)$ giữ nguyên. $we$ tăng thì dịch ra ngoài (NE), giảm thì vào trong</td></tr>
+<tr><td>Đổi <b>lịch thuế</b> mà $we$ không đổi (Ricardian)</td><td><b>Không dịch</b></td><td>chỉ $E$ trượt dọc theo đường. $c,\ c'$ đứng yên, $s$ đổi</td></tr>
+<tr><td>$r$ đổi</td><td><b>Xoay quanh $E$</b></td><td>$r$ tăng thì <b>dốc hơn</b> (cắt trục $c'$ cao hơn, cắt trục $c$ thấp hơn). $r$ giảm thì thoải hơn. $E$ đứng yên</td></tr>
+<tr><td>Asymmetric information ($r_2>r_1$)</td><td><b>Kink tại $E$</b></td><td>trái $E$ (lender) dốc $1+r_1$. Phải $E$ (borrower) dốc hơn $1+r_2$. $a$ giảm: <b>chỉ nửa phải xoay</b> dốc hơn quanh $E$</td></tr>
+<tr><td>Limited commitment</td><td><b>Cắt thẳng đứng</b> tại $c=(y-t)+B$</td><td>phần bên phải bị chặn. Giá collateral đổi thì mức cắt $B$ đổi, và nhà còn là wealth nên đường cũng dịch (lecture 2/12)</td></tr>
+</table></div>
+<h3>Indifference curve (IC)</h3>
+<ul>
+<li>IC có độ dốc là $-MRS$. <b>Steeper = MRS lớn hơn = coi trọng $c$ hôm nay hơn</b> (thiếu kiên nhẫn). <b>Flatter = MRS nhỏ hơn = coi trọng $c'$ hơn</b> (kiên nhẫn, tiết kiệm nhiều).</li>
+<li>IC càng xa gốc (về phía NE) thì $U$ càng cao. IC lồi, không cắt nhau.</li>
+<li>Budget line dịch ra ngoài thì chọn được IC <b>cao hơn</b>, $U$ tăng. Chỉ <b>sở thích</b> đổi mới làm <b>IC xoay</b>. Budget line đổi thì IC giữ nguyên, điểm chọn trượt sang IC khác.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Đề nói</th><th>IC</th><th>MRS</th></tr>
+<tr><td>Coi trọng $c$ hôm nay hơn (savings rate giảm, người trẻ so với người già theo giả thiết Pool 1)</td><td class="up">steeper</td><td>tăng</td></tr>
+<tr><td>Coi trọng $c'$ hơn (người Châu Âu tiết kiệm nhiều hơn)</td><td class="down">flatter</td><td>giảm</td></tr>
+</table></div>
+<div class="trap"><b>Cách nhớ:</b> savings nhiều nghĩa là coi trọng $c'$ nên IC thoải. Làm theo giả thiết đề, không dùng trực giác ngoài đề. Điểm tối ưu có $MRS=1+r$, nên IC steeper hơn ở cùng một điểm thì người đó muốn $c$ nhiều hơn, $s$ ít hơn (mình suy từ tiếp xúc, không phải key).</div>
+
+<h2 id="se">3. Cái nào là substitution, cái nào là income</h2>
+<ul>
+<li><b>Substitution effect:</b> giá tương đối $1+r$ đổi, <b>giữ $U$ cố định</b> (trượt dọc theo IC cũ tới độ dốc mới). Chỉ có khi <b>độ dốc đổi</b>, tức khi $r$ đổi.</li>
+<li><b>Income effect:</b> sức mua (wealth) đổi, đẩy $c$ và $c'$ cùng chiều (cả hai là normal goods).</li>
+<li><b>Cú sốc dịch song song</b> (thuế, thu nhập, collateral, $G$) là <b>thuần income effect</b>, không có substitution. Ví dụ AYN câu collateral: "pure income effect".</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Khi $r$ tăng</th><th>Substitution</th><th>Income</th><th>Kết quả</th></tr>
+<tr><td><b>Cả hai vai</b></td><td>$c\downarrow$, $c'\uparrow$ (tiêu hôm nay đắt hơn, để dành có lời hơn)</td><td></td><td></td></tr>
+<tr><td><b>Lender</b> (nhận thêm lãi, giàu lên)</td><td>$c\downarrow$, $c'\uparrow$</td><td class="up">$c\uparrow$, $c'\uparrow$</td><td>$c$ ambiguous, $c'$ chắc tăng, $s$ ambiguous, $U$ tăng</td></tr>
+<tr><td><b>Borrower</b> (trả thêm lãi, nghèo đi)</td><td>$c\downarrow$, $c'\uparrow$</td><td class="down">$c\downarrow$, $c'\downarrow$</td><td>$c$ chắc giảm, $c'$ ambiguous, $s$ tăng, $U$ giảm</td></tr>
+</table></div>
+<p>Khi $r$ <b>giảm</b>, đảo hết hướng: substitution $c\uparrow$, $c'\downarrow$. Lender income $\downarrow$, borrower income $\uparrow$.</p>
+<div class="trap"><b>Cách nhớ:</b> hai hiệu ứng cùng chiều thì kết quả chắc, ngược chiều thì ambiguous. Borrower: sub và income cùng làm $c$ giảm nên $c$ chắc. Lender: sub và income cùng làm $c'$ tăng nên $c'$ chắc. <b>Câu "possible"</b> thì chọn biến ambiguous.</div>
+
+<h2 id="we">4. Cú sốc thuế hoặc thu nhập ở Ch 9 (Pool 4)</h2>
+<p><b>Bốn bước:</b> tính $we$ đổi thế nào. $we$ tăng thì $c,\ c',\ U$ tăng. $we$ giảm thì cả ba giảm. $we$ không đổi thì cả ba không đổi. Rồi tính $s=(y-t)-c$. Đây là thuần income effect.</p>
+<div class="scroll"><table>
+<tr><th>Đề nói</th><th>$we$</th></tr>
+<tr><td>"lifetime government expenditures unchanged" hoặc "lifetime disposable income unchanged"</td><td><b>Không đổi</b>. Chỉ $s$ đổi, cùng chiều $y-t$</td></tr>
 <tr><td>"future taxes unchanged" hoặc "future income unchanged"</td><td><b>Đổi</b> theo kì hiện tại</td></tr>
-<tr><td>"current taxes unchanged, future tax cut" hoặc y' tăng</td><td>we <b>tăng</b>: c, c', U tăng, s giảm (y-t đứng yên mà c tăng)</td></tr>
-<tr><td>G tăng hoặc giảm</td><td>G tăng thì we giảm</td></tr>
+<tr><td>"current taxes unchanged, future tax cut" hoặc $y'$ tăng</td><td>$we$ <b>tăng</b>: $c,\ c',\ U$ tăng, $s$ giảm ($y-t$ đứng yên mà $c$ tăng)</td></tr>
+<tr><td>$G$ tăng hoặc giảm</td><td>$G$ tăng thì $we$ giảm</td></tr>
 </table></div>
 <div class="scroll"><table>
-<tr><th>Tình huống</th><th>c</th><th>s</th><th>c'</th><th>U</th></tr>
-<tr><td>Lifetime G không đổi, bất kì cú sốc thuế</td><td>không đổi</td><td>cùng chiều y-t</td><td>không đổi</td><td>không đổi</td></tr>
+<tr><th>Tình huống</th><th>$c$</th><th>$s$</th><th>$c'$</th><th>$U$</th></tr>
+<tr><td>Lifetime $G$ không đổi, bất kì cú sốc thuế</td><td>không đổi</td><td>cùng chiều $y-t$</td><td>không đổi</td><td>không đổi</td></tr>
 <tr><td>Cắt thuế hôm nay, future taxes không đổi (borrower)</td><td class="up">tăng</td><td class="up">tăng</td><td class="up">tăng</td><td class="up">tăng</td></tr>
 <tr><td>Tăng thuế hôm nay, future taxes không đổi (lender)</td><td class="down">giảm</td><td class="down">giảm</td><td class="down">giảm</td><td class="down">giảm</td></tr>
 <tr><td>Current taxes không đổi, cắt thuế tương lai</td><td class="up">tăng</td><td class="down">giảm</td><td class="up">tăng</td><td class="up">tăng</td></tr>
 </table></div>
-<div class="trap"><b>Bẫy:</b> "future tax increase" khi lifetime G không đổi nghĩa là hôm nay <b>cắt</b> thuế. Cắt thuế hôm nay mà c tăng ít hơn mức cắt thì s <b>tăng</b> (ví dụ cắt 100, c tăng 40, s tăng 60). Ở Ch 9 vai borrower hay lender không đổi kết quả của cú sốc we.</div>
+<div class="trap"><b>Bẫy:</b> "future tax increase" khi lifetime $G$ không đổi nghĩa là hôm nay <b>cắt</b> thuế. Cắt thuế hôm nay mà $c$ tăng ít hơn mức cắt thì $s$ <b>tăng</b> (ví dụ cắt 100, $c$ tăng 40, $s$ tăng 60). Ở Ch 9 vai borrower hay lender không đổi kết quả của cú sốc $we$.</div>
 
-<h2 id="r">3. Đổi lãi suất r (Pool 2, 3)</h2>
-<p><b>Substitution effect (cả hai vai giống nhau):</b> r tăng thì c giảm, c' tăng. r giảm thì c tăng, c' giảm.<br>
-<b>Income effect (theo vai):</b> lender r tăng thì c, c' tăng. Borrower r tăng thì c, c' giảm. r giảm thì ngược lại.<br>
-Budget line <b>xoay quanh E</b> (E không đổi). Khi r tăng, đường dốc hơn.</p>
+<h2 id="r">5. Đổi lãi suất r: bảng kết quả (Pool 2, 3)</h2>
 <div class="scroll"><table>
-<tr><th></th><th>c</th><th>c'</th><th>s</th><th>U</th></tr>
-<tr><td>Borrower, r tăng</td><td class="down">giảm</td><td>ambiguous</td><td class="up">tăng</td><td class="down">giảm</td></tr>
-<tr><td>Borrower, r giảm</td><td class="up">tăng</td><td>ambiguous</td><td class="down">giảm</td><td class="up">tăng</td></tr>
-<tr><td>Lender, r tăng</td><td>ambiguous</td><td class="up">tăng</td><td>ambiguous</td><td class="up">tăng</td></tr>
-<tr><td>Lender, r giảm</td><td>ambiguous</td><td class="down">giảm</td><td>ambiguous</td><td class="down">giảm</td></tr>
+<tr><th></th><th>$c$</th><th>$c'$</th><th>$s$</th><th>$U$</th></tr>
+<tr><td>Borrower, $r$ tăng</td><td class="down">giảm</td><td>ambiguous</td><td class="up">tăng</td><td class="down">giảm</td></tr>
+<tr><td>Borrower, $r$ giảm</td><td class="up">tăng</td><td>ambiguous</td><td class="down">giảm</td><td class="up">tăng</td></tr>
+<tr><td>Lender, $r$ tăng</td><td>ambiguous</td><td class="up">tăng</td><td>ambiguous</td><td class="up">tăng</td></tr>
+<tr><td>Lender, $r$ giảm</td><td>ambiguous</td><td class="down">giảm</td><td>ambiguous</td><td class="down">giảm</td></tr>
 </table></div>
 <ul>
-<li><b>Mẹo:</b> "Borrower biết chắc c, s, U. Lender biết chắc c' và U."</li>
-<li>Lender r tăng: <b>chắc giữ vai lender</b> (cô nói). Borrower r tăng: <b>không chắc</b> còn là borrower (cô nói).</li>
-<li>r tăng thì <b>PV lifetime disposable income giảm với mọi vai</b>, nhưng lender vẫn có income effect dương (đề s23).</li>
+<li><b>Mẹo:</b> "Borrower biết chắc $c,\ s,\ U$. Lender biết chắc $c'$ và $U$."</li>
+<li>Lender $r$ tăng: <b>chắc giữ vai lender</b> (cô nói). Borrower $r$ tăng: <b>không chắc</b> còn là borrower (cô nói). Quy tắc: $r$ đổi có lợi cho vai hiện tại thì giữ vai, bất lợi thì có thể đổi vai.</li>
+<li>$r$ tăng thì $PV$ lifetime disposable income <b>giảm với mọi vai</b>, nhưng lender vẫn có income effect dương (đề s23).</li>
 <li>Câu giữ nguyên vai đề cho suốt câu shock.</li>
 </ul>
 
-<h2 id="f10">4. Chapter 10: asymmetric information</h2>
+<h2 id="f10">6. Chapter 10: asymmetric information</h2>
 <div class="scroll"><table>
 <tr><th>Công thức</th><th>Dùng khi</th></tr>
-<tr><td><code>1 + r2 = (1 + r1)/a</code></td><td><b>Phải thuộc.</b> Lender kì vọng <code>a(1+r2) = 1+r1</code>, nên r2 bù cho xác suất vỡ nợ</td></tr>
-<tr><td>Spread <code>r2 - r1 = (1+r1)(1/a - 1)</code></td><td>a giảm thì r2 tăng, spread rộng. a = 1 thì r2 = r1 (về Ch 9)</td></tr>
-<tr><td>Vay <code>b</code> hôm nay thì phải trả <code>b(1+r2) = b(1+r1)/a</code> kì sau</td><td>chi phí vay ở period 1</td></tr>
-<tr><td>Lender: opportunity cost là <b>r1</b>. Borrower: chi phí vay là <b>r2</b></td><td>blue box Applications</td></tr>
+<tr><td>$1+r_2=\dfrac{1+r_1}{a}$</td><td><b>Phải thuộc.</b> Lender kì vọng $a(1+r_2)=1+r_1$, nên $r_2$ bù cho xác suất vỡ nợ</td></tr>
+<tr><td>Spread $r_2-r_1=(1+r_1)\left(\dfrac1a-1\right)$</td><td>$a$ giảm thì $r_2$ tăng, spread rộng. $a=1$ thì $r_2=r_1$ (về Ch 9)</td></tr>
+<tr><td>Vay $b$ hôm nay thì trả $b(1+r_2)=\dfrac{b(1+r_1)}{a}$ kì sau</td><td>chi phí vay ở period 1</td></tr>
+<tr><td>Lender: opportunity cost là $r_1$. Borrower: chi phí vay là $r_2$</td><td>blue box Applications</td></tr>
 </table></div>
 <h3>Ví dụ số</h3>
-<div class="rule"><code>r1 = 5%</code>, <code>a = 0.9</code>: <code>1 + r2 = 1.05/0.9 = 1.1667</code>, nên <code>r2 ≈ 16.7%</code>. Vay 100 phải trả khoảng 116.7.<br>
-<code>r1 = 2%</code>, <code>a = 0.96</code>: <code>1 + r2 = 1.02/0.96 = 1.0625</code>, nên <code>r2 = 6.25%</code>. Vay 100 phải trả 106.25.</div>
+<div class="rule">$r_1=5\%$, $a=0.9$: $1+r_2=\dfrac{1.05}{0.9}=1.1667$, nên $r_2\approx16.7\%$. Vay 100 phải trả khoảng 116.7.<br>
+$r_1=2\%$, $a=0.96$: $1+r_2=\dfrac{1.02}{0.96}=1.0625$, nên $r_2=6.25\%$. Vay 100 phải trả 106.25.</div>
 <ul>
-<li><b>Budget line có kink tại E:</b> bên trái E (lender) dốc <code>1+r1</code>, bên phải E (borrower) dốc hơn <code>1+r2</code>. Chỉ borrower bị thiệt.</li>
-<li>r1 tăng 1 điểm thì r2 tăng <b>hơn 1 điểm</b>, spread rộng ra.</li>
-<li><b>Default tăng (a giảm):</b> chỉ <b>borrower</b> thiệt. Lender vẫn nhận r1.</li>
-<li><b>"Higher real interest rate"</b> nghĩa là tăng <b>cả r1 và r2</b> (AYN: các lãi suất cùng di chuyển).</li>
-<li><b>Risk premium counter-cyclical</b> (spread tăng khi GDP giảm) làm c <b>pro-cyclical hơn</b>, chỉ cho <b>borrower</b>. Mpc lớn hơn nên tác động recession lên welfare lớn hơn (Pool 9 câu 12).</li>
-<li>Cắt thuế tạm thời cho <b>borrower</b> = nợ chính phủ ở <b>r1 thay vì r2</b>, nên borrower tốt hơn. Ricardian <b>fail</b>.</li>
+<li><b>Budget line có kink tại $E$:</b> bên trái (lender) dốc $1+r_1$, bên phải (borrower) dốc hơn $1+r_2$. Chỉ borrower bị thiệt.</li>
+<li>$r_1$ tăng 1 điểm thì $r_2$ tăng <b>hơn 1 điểm</b>, spread rộng ra.</li>
+<li><b>Default tăng ($a$ giảm):</b> chỉ <b>borrower</b> thiệt. Lender vẫn nhận $r_1$.</li>
+<li><b>"Higher real interest rate"</b> nghĩa là tăng <b>cả $r_1$ và $r_2$</b> (AYN: các lãi suất cùng di chuyển).</li>
+<li><b>Risk premium counter-cyclical</b> (spread tăng khi GDP giảm) làm $c$ <b>pro-cyclical hơn</b>, chỉ cho <b>borrower</b>. Mpc lớn hơn nên tác động recession lên welfare lớn hơn (Pool 9 câu 12).</li>
+<li>Cắt thuế tạm thời cho <b>borrower</b> = nợ chính phủ ở <b>$r_1$ thay vì $r_2$</b>, nên borrower tốt hơn. Ricardian <b>fail</b>.</li>
 </ul>
 <div class="scroll"><table>
-<tr><th>Cắt thuế tạm thời (tăng thuế sau bù lại), lifetime G không đổi</th><th>c</th><th>s</th><th>c'</th><th>U</th></tr>
+<tr><th>Cắt thuế tạm thời (tăng thuế sau bù lại), lifetime $G$ không đổi</th><th>$c$</th><th>$s$</th><th>$c'$</th><th>$U$</th></tr>
 <tr><td>Borrower (Ch 10)</td><td class="up">tăng</td><td>tăng (ít hơn mức cắt)</td><td>ambiguous</td><td class="up">tăng</td></tr>
 <tr><td>Lender (Ch 10, giống Ch 9)</td><td>không đổi</td><td class="up">tăng</td><td>không đổi</td><td>không đổi</td></tr>
 </table></div>
 <div class="trap"><b>Bẫy (AYN):</b> câu "borrower, asymmetric information, temporary tax cut, always lead to" thì chọn <b>increased current consumption</b> (key s23), dù theo mô hình savings cũng tăng. Câu cặp ở Ch 9 (perfect information) thì chọn <b>savings</b> tăng. Câu lender cùng loại thì đáp án là <b>none of the above</b>.<br>
 <b>Pool 9 câu 10:</b> bad borrowers hưởng lợi nhờ có good borrowers.</div>
 
-<h2 id="lc">5. Limited commitment và collateral</h2>
+<h2 id="lc">7. Limited commitment và collateral</h2>
 <div class="scroll"><table>
 <tr><th>Công thức</th><th>Dùng khi</th></tr>
-<tr><td>Vay tối đa <code>B = PV(collateral)</code></td><td>budget line giống Ch 9 đến khi vay hết B, rồi cắt thẳng xuống</td></tr>
-<tr><td>Bound borrower: <code>c = (y-t) + B</code>, <code>c' = (y'-t') - (1+r)B</code></td><td>không điều chỉnh s được nữa, c bị "kẹp" ở mức này</td></tr>
+<tr><td>Vay tối đa $B=PV(\text{collateral})$</td><td>budget line giống Ch 9 đến khi vay hết $B$, rồi cắt thẳng xuống</td></tr>
+<tr><td>Bound borrower: $c=(y-t)+B$, $\ c'=(y'-t')-(1+r)B$</td><td>không điều chỉnh $s$ được nữa, $c$ bị "kẹp" ở mức này</td></tr>
 <tr><td>Unbound borrower hoặc lender</td><td>như Ch 9, giới hạn vay không quan trọng</td></tr>
 </table></div>
 <div class="scroll"><table>
-<tr><th>Tình huống</th><th>c</th><th>c'</th><th>U</th><th>Ricardian</th></tr>
-<tr><td>Bound borrower, tăng thuế hôm nay (lifetime G không đổi)</td><td class="down">giảm</td><td class="up">tăng</td><td class="down">giảm</td><td>failure</td></tr>
+<tr><th>Tình huống</th><th>$c$</th><th>$c'$</th><th>$U$</th><th>Ricardian</th></tr>
+<tr><td>Bound borrower, tăng thuế hôm nay (lifetime $G$ không đổi)</td><td class="down">giảm</td><td class="up">tăng</td><td class="down">giảm</td><td>failure</td></tr>
 <tr><td>Bound borrower, cắt thuế hôm nay</td><td class="up">tăng</td><td class="down">giảm</td><td class="up">tăng</td><td>failure</td></tr>
 <tr><td>Unbound borrower hoặc lender</td><td>không đổi</td><td>không đổi</td><td>không đổi</td><td>satisfaction</td></tr>
 </table></div>
-<p><b>Giá nhà (collateral) là wealth.</b> Đổi giá collateral thì:</p>
+<p><b>Giá nhà (collateral) là wealth</b>, đổi giá là income effect thuần. Collateral <b>giảm</b>:</p>
 <div class="scroll"><table>
-<tr><th>Collateral giảm</th><th>c</th><th>c'</th><th>s</th></tr>
-<tr><td>Lender</td><td class="down">giảm</td><td class="down">giảm</td><td class="up">tăng (ngược c)</td></tr>
+<tr><th>Collateral giảm</th><th>$c$</th><th>$c'$</th><th>$s$</th></tr>
+<tr><td>Lender</td><td class="down">giảm</td><td class="down">giảm</td><td class="up">tăng (ngược $c$)</td></tr>
 <tr><td>Borrower (câu gộp cả bound và unbound)</td><td class="down">giảm</td><td>ambiguous</td><td></td></tr>
 <tr><td>Bound borrower</td><td class="down">giảm một đổi một</td><td colspan="2">không khẳng định</td></tr>
 </table></div>
-<p>Collateral <b>tăng</b> thì đảo hết hướng. Key Pool 8 câu 1: borrowers c tăng, c' ambiguous, lenders c và c' tăng. Pool 9 câu 11: bound thì c tăng một đổi một. Pool 9 câu 13: unbound thì c và c' cùng tăng.</p>
-<div class="trap"><b>Bẫy:</b> Pool 7 câu 1 và 2 coi borrower <b>đang bound</b> (cô xác nhận qua mail, chữ chính xác hơn là "wish they could borrow more than"). Câu 3 và 4 là lender. Đáp án "c tăng và c' giảm" ở Pool 9 câu 11 là <b>sai</b>.</div>
+<p>Collateral <b>tăng</b> thì đảo hết hướng. Key Pool 8 câu 1: borrowers $c$ tăng, $c'$ ambiguous, lenders $c$ và $c'$ tăng. Pool 9 câu 11: bound thì $c$ tăng một đổi một. Pool 9 câu 13: unbound thì $c$ và $c'$ cùng tăng.</p>
+<div class="trap"><b>Bẫy:</b> Pool 7 câu 1 và 2 coi borrower <b>đang bound</b> (cô xác nhận qua mail, chữ chính xác hơn là "wish they could borrow more than"). Câu 3 và 4 là lender. Đáp án "$c$ tăng và $c'$ giảm" ở Pool 9 câu 11 là <b>sai</b>.</div>
 
-<h2 id="fc">6. Forecaster (Pool 6): over hay under</h2>
+<h2 id="fc">8. Forecaster (Pool 6): over hay under</h2>
 <p>Forecaster tin Ch 9 (Ricardian). Thực tế là Ch 10. So sánh <b>có dấu</b>: dự báo <b>lớn hơn</b> số thật là <b>over</b>, <b>nhỏ hơn</b> là <b>under</b>. Viết hai số có dấu rồi hỏi "số nào lớn hơn", đừng so độ lớn.</p>
 <div class="scroll"><table>
-<tr><th>Borrower</th><th>c</th><th>s</th><th>c'</th><th>U</th></tr>
+<tr><th>Borrower</th><th>$c$</th><th>$s$</th><th>$c'$</th><th>$U$</th></tr>
 <tr><td>Tăng thuế hôm nay (hoặc future tax cut)</td><td>over</td><td>under</td><td>over</td><td>over</td></tr>
 <tr><td>Cắt thuế hôm nay (hoặc future tax increase)</td><td>under</td><td>over</td><td>under</td><td>under</td></tr>
 </table></div>
 <ul>
 <li><b>Lender:</b> Ch 9 và Ch 10 như nhau, nên cả bốn là <b>neither</b>.</li>
-<li>s luôn ngược c. Lý do (cô): borrower thật sự có income effect từ thuế tạm thời, forecaster Ch 9 thì không.</li>
+<li>$s$ luôn ngược $c$. Lý do (cô): borrower thật sự có income effect từ thuế tạm thời, forecaster Ch 9 thì không.</li>
 <li>Giữ nguyên vai borrower suốt câu.</li>
 </ul>
 
-<h2 id="app">7. Ch 10 Applications (chỉ blue box, trắc nghiệm)</h2>
-<ul>
-<li><b>r2 > r1:</b> đi học đắt hơn với borrower, người thu nhập thấp ít hưởng skill-biased growth, <b>đầu tư giáo dục ít hơn, externality dương thấp hơn</b>.</li>
-<li><b>Limited commitment:</b> hộ không có collateral (không có nhà) không vay được để học, thu nhập kì vọng thấp, externality thấp.</li>
-<li><b>College attendance tương quan dương với thu nhập cha mẹ.</b> Cohort mới có tỉ lệ cao hơn ở đầu thấp, có thể do federal student loans từ thập niên 1990.</li>
-<li><b>Federal student loans = vay ở r1 thay vì r2</b>: chính sách tăng welfare, sửa market failure. Mức tối ưu chưa biết.</li>
-<li><b>Chuỗi:</b> chính sách, giáo dục, nghiên cứu, TFP. TFP ảnh hưởng chu kì (Ch 4 đến 6), lương, tăng trưởng dài hạn (Ch 7 và 8).</li>
-<li>TFP là <b>exogenous</b> ở Ch 7 chỉ là giả định đơn giản. <b>R&amp;D tương quan dương</b> với patent chất lượng cao. Patent chất lượng cao tăng theo học vấn.</li>
-<li>Federal R&amp;D (so với kinh tế), trợ cấp đại học công đều <b>giảm</b>, chuyển sang tư nhân. Tăng học phí công phần lớn bù cho cắt giảm hỗ trợ công.</li>
-<li><b>Ch 8:</b> chính sách giáo dục hy sinh sản xuất hôm nay, <b>u giảm</b>. Demand side: guaranteed student loans (vay ở r1). Supply side: trợ cấp trường công, giảm thuế trường not-for-profit. PV lợi ích của học cao hơn nếu r thấp hơn.</li>
-<li><b>Ch 6:</b> chính sách tăng <b>TFP</b> là <b>movement lên và trái</b> trên Beveridge curve (u giảm, v tăng). Học vấn cao thì <b>e</b> cao hơn, là <b>inward shift</b>.</li>
-<li><b>Displacement</b> (thay thế input) và <b>reinstatement</b> (tạo việc mới): cân bằng đến 1987, sau đó displacement vượt, lương tăng chậm hơn năng suất, nhất là manufacturing và blue-collar.</li>
-</ul>
-<div class="trap"><b>Bẫy:</b> slide dùng "correlated", "seems", "possibly". Đáp án kết luận "causes" hoặc "always" thì nghi ngờ.</div>
+<h2 id="app">9. Ch 10 Applications (chỉ blue box, trắc nghiệm)</h2>
+<p class="muted">Đề là trắc nghiệm, không cần số chính xác. Một tập con ngẫu nhiên các blue box sẽ vào đề, nên dưới đây gom đủ từng blue box theo slide.</p>
+<h3>A. Vay mượn, giáo dục và collateral (slide 2 đến 4)</h3>
+<div class="scroll"><table>
+<tr><th>Blue box</th><th>Nhớ</th></tr>
+<tr><td>Model asymmetric information</td><td>Lender: opportunity cost của rút tiền khỏi loan để đi học là $r_1$. Borrower: chi phí vay là $r_2$. $r_2>r_1$ thì đi học <b>đắt hơn cho borrower</b>, người thu nhập thấp <b>ít hưởng skill-biased growth</b>, xã hội <b>đầu tư giáo dục ít hơn, externality dương thấp hơn</b></td></tr>
+<tr><td>Model limited commitment</td><td>Hộ thu nhập thấp <b>không có collateral</b> (không phải chủ nhà) <b>không vay được</b> để học, kì vọng thu nhập thấp, aggregate education investment thấp, externality xã hội thấp</td></tr>
+<tr><td>Data: college attendance</td><td><b>Tương quan dương với thu nhập cha mẹ.</b> Cohort mới có tỉ lệ cao hơn ở đầu thấp, <b>có thể</b> nhờ federal student loans từ thập niên 1990</td></tr>
+<tr><td>Federal student loans trong model</td><td>Là khoản vay ở <b>$r_1$ thay vì $r_2$</b>: policy <b>tăng welfare, sửa market failure</b> (thông tin không đầy đủ làm $r_2>r_1$)</td></tr>
+<tr><td>Mức tối ưu</td><td><b>Mức tối ưu của federally subsidized loans chưa biết</b></td></tr>
+</table></div>
+<h3>B. Giáo dục, nghiên cứu và TFP (slide 5 đến 7)</h3>
+<div class="scroll"><table>
+<tr><th>Blue box</th><th>Nhớ</th></tr>
+<tr><td>Chuỗi tác động</td><td>Chính sách ảnh hưởng giáo dục, giáo dục ảnh hưởng nghiên cứu, nghiên cứu ảnh hưởng TFP. TFP ảnh hưởng business cycle (Ch 4 đến 6), lương (Ch 4 đến 6), tăng trưởng dài hạn (Ch 7 và 8)</td></tr>
+<tr><td>TFP ở Ch 7</td><td>TFP growth là <b>exogenous</b> ở Ch 7, đó chỉ là <b>giả định đơn giản</b>. Thực tế TFP bị ảnh hưởng bởi R&amp;D, số năm đi học</td></tr>
+<tr><td>R&amp;D và patent</td><td>R&amp;D outlays <b>tương quan dương</b> với patent chất lượng cao. Patent chất lượng cao <b>tăng theo học vấn</b>, vai trò của giáo dục <b>ngày càng lớn</b> khi patent ngày càng tiên tiến</td></tr>
+<tr><td>Federal R&amp;D</td><td>So với quy mô kinh tế, federal R&amp;D funding <b>giảm theo thời gian</b>, chuyển sang <b>private-sector funding</b></td></tr>
+</table></div>
+<h3>C. Chính sách giáo dục và Ch 8 (slide 8 và 9)</h3>
+<div class="scroll"><table>
+<tr><th>Blue box</th><th>Nhớ</th></tr>
+<tr><td>Endogenous growth (Ch 8)</td><td>Chính sách <b>hy sinh sản xuất hôm nay</b> nhưng đưa kinh tế lên đường tăng trưởng cao hơn khi <b>$u$ giảm</b> (thời gian đi học tăng, H tích lũy)</td></tr>
+<tr><td>Demand side</td><td>Federal "guaranteed" student loans (vay ở $r_1$). <b>PV của lợi ích từ giáo dục cũng cao hơn nếu $r$ thấp hơn</b></td></tr>
+<tr><td>Supply side</td><td>Trợ cấp trường công, giảm thuế cho trường not-for-profit</td></tr>
+<tr><td>Học phí</td><td>Học phí Mỹ vừa cao vừa tăng. Tăng học phí ở trường công phần lớn <b>bù cho việc cắt hỗ trợ công</b>, nên chi phí tăng mà trường <b>không có thêm tiền</b> để cho vay theo nhu cầu</td></tr>
+<tr><td>Trợ cấp</td><td>Public college subsidies <b>giảm theo thời gian</b> (chuyển sang tư nhân), cộng thêm <b>giới hạn mới cho federal student loans</b></td></tr>
+</table></div>
+<h3>D. Thị trường lao động Ch 6 và công nghệ (slide 10 đến 14)</h3>
+<div class="scroll"><table>
+<tr><th>Blue box</th><th>Nhớ</th></tr>
+<tr><td>Chính sách giáo dục tăng TFP (search model Ch 6)</td><td>Tăng firm entry và job creation. Tăng <b>cả match surplus và lương</b>. Giảm unemployment rate, tăng vacancy rate: <b>movement lên và trái dọc theo Beveridge curve</b>, tăng efficiency. Tăng <b>cả employment và labor force participation</b></td></tr>
+<tr><td>Data: học vấn cao</td><td>Worker học cao có <b>match efficiency $e$ cao hơn</b>: giảm unemployment mà <b>không tốn thêm vacancy</b>, tức <b>inward shift</b> của Beveridge curve, tăng efficiency</td></tr>
+<tr><td>Match surplus và $e$ theo học vấn</td><td>Cả <b>match surplus và match efficiency tăng theo trình độ học vấn</b> (BLS "Learn more, earn more", 5/2020)</td></tr>
+<tr><td>TFP và công nghệ thay thế lao động</td><td><b>Không phải TFP growth nào ngoài đời cũng tăng cầu lao động.</b> Công nghệ có thể gây gián đoạn: TFP tăng nhưng <b>phần của worker trong match surplus giảm</b></td></tr>
+<tr><td>Displacement vs reinstatement</td><td><b>Displacement</b>: thay một số input sản xuất bằng input khác. <b>Reinstatement</b>: tạo task mới cho input. Dữ liệu Mỹ: <b>cân bằng đến 1987</b>, lương thực tăng cùng năng suất. <b>Sau 1987 displacement vượt reinstatement</b>, lương thực tăng chậm hơn năng suất, <b>nhất là manufacturing</b>, ảnh hưởng không đều lên lương blue-collar</td></tr>
+</table></div>
+<div class="trap"><b>Bẫy:</b> slide dùng "correlated", "seems", "possibly", "may". Đáp án kết luận "causes", "always" hoặc "only" thì nghi ngờ. TFP tăng là <b>movement</b> trên Beveridge curve, còn $e$ tăng là <b>shift</b>: đừng đảo hai thứ này.</div>
 
-<h2 id="mistakes">8. Hay sai nhất</h2>
+<h2 id="mistakes">10. Hay sai nhất</h2>
 <ul>
-<li><b>Forecaster:</b> so có dấu. Tăng thuế hôm nay thì s là under, cắt thuế thì s là over. Lender luôn neither.</li>
-<li><b>s:</b> luôn <code>s = (y-t) - c</code>, không đoán.</li>
+<li><b>Forecaster:</b> so có dấu. Tăng thuế hôm nay thì $s$ là under, cắt thuế thì $s$ là over. Lender luôn neither.</li>
+<li><b>$s$:</b> luôn $s=(y-t)-c$, không đoán.</li>
 <li><b>Lifetime hay future</b> trong đề: gạch chân chữ "unchanged".</li>
-<li><b>Đổi vai khi r tăng:</b> borrower không chắc còn là borrower, lender chắc giữ vai.</li>
-<li><b>PIH</b> là lý thuyết (c mượt), không phải data. Data cho thấy c đi theo thu nhập hơn mô hình dự đoán.</li>
-<li><b>Preference shift:</b> coi trọng c' hơn thì MRS giảm, IC thoải hơn.</li>
-<li><b>Collateral:</b> câu gộp "borrowers" thì c' ambiguous. Đừng khẳng định bound borrower có c' giảm.</li>
+<li><b>Đổi vai khi $r$ tăng:</b> borrower không chắc còn là borrower, lender chắc giữ vai.</li>
+<li><b>PIH</b> là lý thuyết ($c$ mượt), không phải data. Data cho thấy $c$ đi theo thu nhập hơn mô hình dự đoán.</li>
+<li><b>Preference shift:</b> coi trọng $c'$ hơn thì MRS giảm, IC thoải hơn.</li>
+<li><b>Collateral:</b> câu gộp "borrowers" thì $c'$ ambiguous. Đừng khẳng định bound borrower có $c'$ giảm.</li>
 </ul>
 </main>
 <footer>Cheatsheet dựa trên potential quiz Ch 9/10, Ask Your Neighbor Ch 10, Ch 10 Applications và lecture. Các quy tắc tổng quát là mô hình, không phải key chính thức của từng câu.</footer>
