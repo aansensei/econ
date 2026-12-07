@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECON 302 | Ask Your Neighbor Chapter 10</title>
+<style>
+:root{--bg:#f6f5f2;--card:#ffffff;--text:#1f1f1f;--muted:#6b6b6b;--border:#d9d6cf;--accent:#c5050c;--soft:#efede8;--ok-bg:#e6f4ea;--ok-bd:#1e8e3e;--ok-tx:#0d5c26;--bad-bg:#fde8e8;--bad-bd:#d93025;--bad-tx:#8a1c14;--warn-bg:#fff4d6;--warn-tx:#7a4b00;--info-bg:#e8f0fe;--info-tx:#1a3c8a}
+@media (prefers-color-scheme:dark){:root{--bg:#16161a;--card:#202026;--text:#ececec;--muted:#a0a0a8;--border:#3a3a42;--accent:#ff6b6b;--soft:#2a2a31;--ok-bg:#12351d;--ok-bd:#34a853;--ok-tx:#8fe3a6;--bad-bg:#3d1513;--bad-bd:#ea4335;--bad-tx:#ffb4ab;--warn-bg:#3a2d0a;--warn-tx:#ffd98a;--info-bg:#1b2a4d;--info-tx:#a9c4ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 8px;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:600}
+header.top .sub{font-size:13px;color:var(--muted)}
+.status{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--border)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--info-bg);color:var(--info-tx);margin-left:6px}
+.score span{font-weight:600;margin-left:12px;font-size:15px}
+.s-ok{color:var(--ok-tx)}
+.s-bad{color:var(--bad-tx)}
+.dots{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}
+.dots i{flex:1 1 0;min-width:6px;height:8px;border-radius:3px;background:var(--soft)}
+.dots i.d-ok{background:var(--ok-bd)}
+.dots i.d-bad{background:var(--bad-bd)}
+.dots i.d-cur{background:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--border);border-radius:12px;padding:16px 18px;margin:16px 0}
+.card.right{border-color:var(--ok-bd);border-left-color:var(--ok-bd)}
+.card.wrong{border-color:var(--bad-bd);border-left-color:var(--bad-bd)}
+.verdict{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.verdict b{font-size:18px;letter-spacing:.5px}
+.verdict.right{background:var(--ok-bg);color:var(--ok-tx)}
+.verdict.wrong{background:var(--bad-bg);color:var(--bad-tx)}
+.qs{font-size:16px;margin:0 0 14px}
+.tr{font-size:14px;background:var(--warn-bg);color:var(--warn-tx);border-radius:8px;padding:8px 12px;margin:0 0 14px}
+.op{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;margin:0 0 9px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:15px;cursor:pointer}
+.op:hover{border-color:var(--accent);background:var(--soft)}
+.op .k{font-weight:700;min-width:20px}
+.op .t{flex:1}
+.op .mark{font-size:13px;font-weight:700;white-space:nowrap}
+.locked .op{cursor:default}
+.locked .op:hover{border-color:var(--border);background:var(--card)}
+.op.ok,.locked .op.ok:hover{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok-tx);border-width:2.5px}
+.op.bad,.locked .op.bad:hover{border-color:var(--bad-bd);background:var(--bad-bg);color:var(--bad-tx);border-width:2.5px}
+.op.dim{opacity:.5}
+.ex{font-size:14px;line-height:1.75;background:var(--soft);border-radius:8px;padding:10px 14px;margin:6px 0 14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button.btn{font:inherit;font-size:14px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+button.btn:hover{border-color:var(--accent)}
+button.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.btn.danger{color:var(--bad-tx)}
+.hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+.warn{background:var(--warn-bg);color:var(--warn-tx);border-radius:8px;padding:8px 12px;font-size:13px;margin:10px 0}
+.note{background:var(--info-bg);color:var(--info-tx);border-radius:8px;padding:8px 12px;font-size:13px;margin:10px 0}
+.tp{display:flex;justify-content:space-between;font-size:14px;margin:12px 0 4px}
+.tb{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.tb i{display:block;height:100%}
+.ls{font-size:14px;line-height:1.8}
+.ls li{margin:0 0 4px}
+dialog{border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);max-width:420px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1>Ask Your Neighbor Chapter 10</h1><div class="sub">12 câu nguyên văn từ file của cô. File không đánh dấu đáp án: câu có key đề s23 và câu mình suy từ mô hình được ghi rõ trong phần giải thích. PDF đánh số lựa chọn 1 đến 4, trang này hiển thị A đến D. <a href="chapter910.html">Về trang Chapter 9/10</a>. Tiến độ tự lưu trong trình duyệt này.</div></div>
+<button class="btn danger" id="reset-btn" type="button">Xóa tiến độ</button>
+</header>
+<div id="warn"></div>
+<div id="app"></div>
+</div>
+<dialog id="reset-dialog"><form method="dialog"><h2 style="font-size:17px;margin:0 0 8px">Xóa toàn bộ tiến độ?</h2><p style="font-size:14px;margin:0 0 14px">Xóa các câu đã làm và lịch sử câu sai tích lũy của bài này trên trình duyệt này. Không thể hoàn tác.</p><div class="row"><button class="btn" value="cancel" autofocus>Hủy</button><button class="btn primary" value="ok">Xóa</button></div></form></dialog>
+<script>
+var T=["Lãi suất và risk premium", "Ricardian và temporary tax cut", "Collateral (limited commitment)"];
+var LESSON=["<ul><li>1+r2 = (1+r1)/a. \"Higher real interest rate\" nghĩa là <b>cả r1 và r2 cùng tăng</b>. r1 tăng thì r2 tăng <b>hơn</b> r1, spread rộng ra.</li><li>Risk counter-cyclical (spread tăng khi GDP giảm) làm consumption <b>pro-cyclical hơn</b>, chỉ cho <b>borrower</b>. Lender giống Ch 9.</li><li>Default tăng chỉ hại <b>borrower</b>. Lender vẫn nhận r1.</li><li>r tăng: borrower chắc chắn c giảm (sub và income cùng chiều). Lender sub làm c giảm, income làm c tăng nên <b>ambiguous</b>.</li></ul>", "<ul><li>Ricardian đúng khi hộ và chính phủ <b>vay cùng điều kiện</b>.</li><li><b>Borrower, asym info:</b> tax cut tạm thời là khoản vay ở <b>r1</b> thay vì r2, nên tốt hơn. Key chọn <b>c tăng</b> (c' ambiguous).</li><li><b>Lender:</b> giống Ch 9: c, c', U không đổi, s tăng.</li><li><b>Limited commitment, không bound:</b> như Ch 9. <b>Bound:</b> c tăng, c' giảm, s không đổi (kẹt ở -B).</li><li>Câu \"always lead to\": kiểm từng lựa chọn, một lựa chọn sai là loại.</li></ul>", "<ul><li>Nhà là <b>wealth</b>, giá nhà đổi là income effect thuần, không đổi slope.</li><li><b>Lender, collateral giảm:</b> c giảm, c' giảm, s tăng (ngược c): đúng cả ba.</li><li><b>Borrower:</b> vay tối đa = PV của nhà, nên c giảm chắc chắn. s tăng (không phải giảm). c' không chắc: unbound giảm, bound không đổi.</li></ul>"];
+var Q=[
+{g:0,s:"In the Chapter 10 2-period model with asymmetric information, where r1 is the risk-free rate and r2 is the risky rate, a “higher real interest rate” is an increase in",o:["both r1 and r2", "r1 but not r2", "r2 but not r1", "neither r1 nor r2"],a:0,tr:"Trong mô hình Ch 10, \"lãi suất thực cao hơn\" nghĩa là tăng cái nào?",e:"Cả r1 và r2. Slide của cô: \"r2 is higher the riskier the loan, but all rates move together\". Nguồn đáp án: mình suy từ slide đó, PDF không đánh dấu đáp án."},
+{g:0,s:"According to the Chapter 10 model, counter-cyclicality in the risk premium may lead to _______ pro-cyclicality in consumption, but only for _______.",o:["greater; borrowers", "reduced; borrowers", "greater; lenders", "reduced; lenders"],a:0,tr:"Risk premium counter-cyclical làm consumption pro-cyclical thế nào, và chỉ cho ai?",e:"GDP giảm thì risk tăng, r2 tăng, borrower phải giảm c nhiều hơn, nên c đi cùng GDP hơn (greater). Chỉ borrower. Lender giống Ch 9. Nguồn đáp án: key đề s23 (câu 17), cô cũng giải thích ở lecture 23/11 và 2/12."},
+{g:0,s:"According to the Chapter 10 model, as the default rate goes up, welfare falls for ________",o:["both borrowers and lenders", "borrowers but not for lenders", "lenders but not for borrowers", "neither borrowers nor lenders"],a:1,tr:"Tỉ lệ vỡ nợ tăng thì welfare giảm cho ai?",e:"Default tăng nghĩa là a giảm, r2 tăng. Borrower trả r2 nên thiệt. Lender nhận r1 nên không đổi. Nguồn đáp án: key đề s23 (câu 18), cô cũng nói ở lecture 2/12."},
+{g:0,s:"According to the Chapter 9 and 10 models, higher real interest rates will lead to lower consumption",o:["only for borrowers", "only for lenders", "always for borrowers and sometimes also for lenders", "always for lenders and sometimes also for borrowers"],a:2,tr:"r tăng thì consumption giảm cho ai, chắc chắn hay có thể?",e:"Borrower: substitution và income effect đều làm c giảm, nên chắc chắn. Lender: substitution làm c giảm, income effect làm c tăng, nên có thể giảm (ambiguous). Nguồn đáp án: mình suy từ mô hình, ghi chú tay trong PDF cũng có chữ \"lender ambiguity\"."},
+{g:1,s:"Ricardian Equivalence is satisfied in the two-period model so long as",o:["Governments can borrow with better terms than households", "Households can borrow with better terms than governments", "Governments and households borrow with the same terms", "Governments and households must repay all debts in the second period."],a:2,tr:"Ricardian equivalence đúng khi nào?",e:"Khi hộ và chính phủ vay cùng điều kiện. Nếu chính phủ vay tốt hơn (r1 so với r2) thì cắt thuế là một khoản vay rẻ nên Ricardian sai. Nguồn đáp án: key đề s23 (câu 4), cô nhắc lại ở lecture 2/12."},
+{g:1,s:"Consider the case of a borrower in the 2-period model with asymmetric information in credit markets.<br>Assume the introduction of a temporary tax cut that implies a future offsetting tax increase. According to the model, this would always lead to",o:["increased current consumption", "increased current savings", "increased future consumption", "no change in any of c, s, or c’"],a:0,tr:"Borrower, asymmetric information, cắt thuế tạm thời kèm tăng thuế sau. Chắc chắn dẫn tới gì?",e:"Nợ chính phủ là nợ ở r1 rẻ hơn r2 nên wealth thực tế tăng, c tăng. c' thì ambiguous. Theo mô hình savings cũng tăng (c tăng ít hơn mức cắt), nhưng key chọn consumption. Câu cặp Ch 9 (perfect information) thì chọn savings. Nguồn đáp án: key đề s23 (câu 5)."},
+{g:1,s:"Consider the case of a borrower in the 2-period model with asymmetric information in credit markets.<br>Assume the introduction of a temporary tax cut that implies a future offsetting tax increase. The household is better off in this model because",o:["the government debt is effectively household debt at r1 rather than r2", "the government has to repay the debt, not the household", "tax cuts are always good for households", "the substitution effect of the flatter slope dominates the income effect of the future tax increase"],a:0,tr:"Vì sao borrower tốt hơn khi được cắt thuế tạm thời?",e:"Chính phủ vay ở r1, nên khoản \"vay\" từ chính phủ rẻ hơn khoản vay ngân hàng ở r2. Hai lựa chọn 2 và 3 sai ở \"has to repay\" và \"always\", lựa chọn 4 bịa ra hiệu ứng không có. Nguồn đáp án: key đề s23 (câu 20), cô giải thích lại ở lecture 2/12."},
+{g:1,s:"Consider the case of a lender in the 2-period model with asymmetric information in credit markets.<br>Assume the introduction of a temporary tax cut that implies a future offsetting tax increase. According to the model, this would always lead to",o:["increased current consumption", "decreased current savings", "increased future consumption", "None of the above"],a:3,tr:"Lender, asymmetric information, cắt thuế tạm thời kèm tăng thuế sau. Chắc chắn dẫn tới gì?",e:"Lender giống Ch 9: wealth không đổi nên c, c', U không đổi. s tăng (y-t tăng, c không đổi), nên \"decreased current savings\" sai. Không lựa chọn nào đúng. Nguồn đáp án: mình suy từ mô hình, PDF không đánh dấu."},
+{g:1,s:"Consider the case of the 2-period model with limited commitment. Assume that the borrower is not bound by the credit constraint.<br>Assume the introduction of a temporary tax cut that implies a future offsetting tax increase. According to the model, this would always lead to",o:["increased current consumption", "decreased current savings", "increased future consumption", "None of the above"],a:3,tr:"Limited commitment, borrower không bound, cắt thuế tạm thời kèm tăng thuế sau. Chắc chắn dẫn tới gì?",e:"Không bound thì giới hạn vay không quan trọng, giống Ch 9: c, c' không đổi, s tăng. \"Decreased current savings\" sai, nên không có lựa chọn nào đúng. Nguồn đáp án: mình suy từ mô hình, PDF không đánh dấu."},
+{g:1,s:"Consider the case of the 2-period model with limited commitment. Assume that the borrower is currently bound by the credit constraint.<br>Assume the introduction of a temporary tax cut that implies a future offsetting tax increase. According to the model, this would always lead to",o:["increased current consumption", "increased current savings", "increased future consumption", "all of the above"],a:0,tr:"Limited commitment, borrower đang bound, cắt thuế tạm thời kèm tăng thuế sau. Chắc chắn dẫn tới gì?",e:"Bound thì c = (y-t) + B nên c tăng đúng bằng mức cắt thuế. s = -B không đổi (không tăng). c' = y'-t' giảm vì thuế sau tăng. Chỉ có c tăng. Nguồn đáp án: mình suy từ mô hình (cùng kết quả với Pool 7 câu 2), PDF không đánh dấu."},
+{g:2,s:"Consider the case of the 2-period model with limited commitment where houses are used as collateral. For a lender, a fall in the real value of collateral will always lead to",o:["decreased current consumption", "increased current savings", "decreased future consumption", "All of the above"],a:3,tr:"Lender, giá collateral giảm. Chắc chắn dẫn tới gì?",e:"Nhà là wealth, nên đây là income effect thuần (slope không đổi): c giảm, c' giảm. y-t không đổi mà c giảm thì s tăng. Cả ba đúng. Nguồn đáp án: key đề s23 (câu 6), cô giải thích ở lecture 2/12."},
+{g:2,s:"Consider the case of the 2-period model with limited commitment where houses are used as collateral. For a borrower, a fall in the real value of collateral will always lead to",o:["decreased current consumption", "decreased current savings", "decreased future consumption", "All of the above"],a:0,tr:"Borrower, giá collateral giảm. Chắc chắn dẫn tới gì?",e:"Vay tối đa = PV của nhà, nhà rẻ đi thì vay được ít hơn nên c giảm chắc chắn, và s tăng chứ không giảm. c' thì không chắc: unbound giảm, bound không đổi. Chỉ có c giảm. Nguồn đáp án: key đề s23 (câu 7), cô giải thích ở lecture 2/12."}
+];
+
+var L=["A","B","C","D"];
+var KEY="econ302_ayn910_v1";
+var app=document.getElementById("app");
+var order=[],pos=0,results=[],finished=false,showTr=false,hist={},storageOk=true;
+function all(){var a=[];for(var i=0;i<Q.length;i++){a.push(i);}return a;}
+function mixed(){return all();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,order:order,pos:pos,results:results,finished:finished,showTr:showTr,hist:hist}));}catch(e){storageOk=false;warn();}}
+function warn(){document.getElementById("warn").innerHTML=storageOk?"":'<p class="warn">Trình duyệt không cho lưu dữ liệu. Bài vẫn làm được, nhưng tiến độ sẽ mất khi đóng trang.</p>';}
+function load(){
+try{
+var raw=localStorage.getItem(KEY);if(!raw)return false;
+var d=JSON.parse(raw);
+if(!d||d.v!==1||!Array.isArray(d.order)||!Array.isArray(d.results))return false;
+var seen={};
+for(var a=0;a<d.order.length;a++){var v=d.order[a];if(!Number.isInteger(v)||v<0||v>=Q.length||seen[v])return false;seen[v]=1;}
+if(!d.order.length||!Number.isInteger(d.pos)||d.pos<0||d.pos>=d.order.length)return false;
+if(d.results.length<d.pos||d.results.length>d.pos+1)return false;
+for(var b=0;b<d.results.length;b++){var r=d.results[b];if(!r||r.i!==d.order[b]||!Number.isInteger(r.p)||r.p<0||r.p>=Q[r.i].o.length)return false;}
+order=d.order;pos=d.pos;results=d.results;finished=!!d.finished;showTr=!!d.showTr;
+hist=(d.hist&&typeof d.hist==="object")?d.hist:{};
+return true;
+}catch(e){storageOk=false;warn();return false;}
+}
+function start(list){order=list;pos=0;results=[];finished=false;showTr=false;save();render();window.scrollTo(0,0);}
+function isOk(r){return Q[r.i].a===r.p;}
+function nOk(){return results.filter(isOk).length;}
+function answeredNow(){return results.length===pos+1;}
+function choose(j){
+if(finished||answeredNow())return;
+var qi=order[pos];
+results.push({i:qi,p:j});
+var h=hist[qi]||{a:0,w:0};h.a++;if(Q[qi].a!==j)h.w++;hist[qi]=h;
+save();render();
+}
+function next(){
+if(!answeredNow())return;
+if(pos===order.length-1){finished=true;}else{pos++;showTr=false;}
+save();render();window.scrollTo(0,0);
+}
+function stop(){order=order.slice(0,results.length||1);if(results.length===0){return;}pos=Math.min(pos,order.length-1);finished=true;save();render();window.scrollTo(0,0);}
+function dots(){var s='<div class="dots" aria-hidden="true">';for(var k=0;k<order.length;k++){var c=k<results.length?(isOk(results[k])?"d-ok":"d-bad"):(k===pos?"d-cur":"");s+='<i class="'+c+'"></i>';}return s+'</div>';}
+function renderQuestion(){
+var qi=order[pos],q=Q[qi],done=answeredNow(),r=done?results[pos]:null,ok=done&&isOk(r);
+var h='<div class="status"><div class="srow"><div><b>Câu '+(pos+1)+' / '+order.length+'</b><span class="tag">'+T[q.g]+'</span></div><div class="score"><span class="s-ok">✓ '+nOk()+'</span><span class="s-bad">✗ '+(results.length-nOk())+'</span></div></div>'+dots()+'</div>';
+h+='<section class="card '+(done?(ok?"right":"wrong"):"")+(done?" locked":"")+'">';
+if(done){h+=ok?'<div class="verdict right" id="verdict" role="status"><b>✓ ĐÚNG</b></div>':'<div class="verdict wrong" id="verdict" role="status"><b>✗ SAI</b><span>Đáp án đúng là <b>'+L[q.a]+'</b>. Bạn đã chọn '+L[r.p]+'.</span></div>';}
+h+='<p class="qs">'+q.s+'</p>';
+if(showTr||done){h+='<p class="tr">Dịch ra tiếng người: '+q.tr+'</p>';}
+for(var j=0;j<q.o.length;j++){
+var c="op",mark="";
+if(done){if(j===q.a){c+=" ok";mark='<span class="mark">✓ Đáp án đúng</span>';}else if(j===r.p){c+=" bad";mark='<span class="mark">✗ Bạn chọn</span>';}else{c+=" dim";}}
+h+='<button class="'+c+'" type="button" data-o="'+j+'"><span class="k">'+L[j]+'</span><span class="t">'+q.o[j]+'</span>'+mark+'</button>';
+}
+if(!done&&!showTr){h+='<div class="row"><button class="btn" type="button" id="trbtn">Dịch ra tiếng người</button></div>';}
+if(done){h+='<p class="ex">'+q.e+'</p><div class="row"><button class="btn primary" type="button" id="next">'+(pos===order.length-1?"Xem kết quả":"Câu tiếp")+'</button><button class="btn" type="button" id="stop">Dừng và xem kết quả</button></div>';}
+h+='<p class="hint">Phím tắt: A đến D hoặc 1 đến 4 để chọn, T để dịch, Enter để qua câu.</p></section>';
+app.innerHTML=h;
+if(done){var v=document.getElementById("verdict");if(v&&v.scrollIntoView)v.scrollIntoView({block:"nearest"});}
+}
+function badList(){return results.filter(function(r){return !isOk(r);});}
+function cumulativeWrong(){return all().filter(function(i){return hist[i]&&hist[i].w>0;});}
+function renderResult(){
+var stats=T.map(function(name,g){var rs=results.filter(function(r){return Q[r.i].g===g;});return {g:g,name:name,n:rs.length,ok:rs.filter(isOk).length};}).filter(function(x){return x.n>0;});
+stats.sort(function(a,b){return a.ok/a.n-b.ok/b.n;});
+var h='<div class="status"><div class="srow"><div><b>Kết quả</b></div><div class="score"><span class="s-ok">✓ '+nOk()+'</span><span class="s-bad">✗ '+(results.length-nOk())+'</span></div></div>'+dots()+'</div>';
+h+='<section class="card"><p class="qs"><b>Điểm: '+nOk()+'/'+results.length+'</b>. Chủ đề yếu nhất xếp trên cùng.</p>';
+stats.forEach(function(x){var pct=Math.round(x.ok/x.n*100);var col=pct>=80?"var(--ok-bd)":pct>=60?"#f2a600":"var(--bad-bd)";h+='<div class="tp"><span>'+x.name+'</span><span>'+x.ok+'/'+x.n+'</span></div><div class="tb"><i style="width:'+pct+'%;background:'+col+'"></i></div>';});
+h+='</section>';
+stats.filter(function(x){return x.ok<x.n;}).forEach(function(x){h+='<section class="card"><p class="qs"><span class="tag" style="margin:0 8px 0 0">Giảng lại</span><b>'+x.name+'</b></p><div class="ls">'+LESSON[x.g]+'</div></section>';});
+var bad=badList(),cum=cumulativeWrong();
+h+='<div class="row">';
+if(bad.length){h+='<button class="btn primary" type="button" id="copy">Sao chép câu sai để gửi Claude</button><button class="btn" type="button" id="retryWrong">Làm lại câu sai</button>';}
+if(cum.length){h+='<button class="btn" type="button" id="retryCum">Làm các câu từng sai ('+cum.length+')</button>';}
+h+='<button class="btn" type="button" id="retryAll">Làm lại tất cả</button></div><div id="copied"></div>';
+app.innerHTML=h;
+}
+function render(){if(finished)renderResult();else renderQuestion();}
+function copyWrong(){
+var msg="Kết quả AYN Ch 10: "+nOk()+"/"+results.length+". Câu sai: "+badList().map(function(r){var q=Q[r.i];return "["+T[q.g]+"] "+q.tr+" (chọn "+L[r.p]+": "+q.o[r.p]+"; đúng: "+q.o[q.a]+")";}).join(" | ")+". Phân tích tôi hay lộn gì và giảng kĩ.";
+var box=document.getElementById("copied");
+function ok(){box.innerHTML='<p class="note">Đã sao chép. Dán vào chat với Claude.</p>';}
+function fallback(){var ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();var done=false;try{done=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);if(done){ok();}else{box.innerHTML='<p class="warn">Không sao chép tự động được. Bôi đen đoạn dưới và copy tay.</p><textarea style="width:100%;height:120px" readonly>'+msg.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</textarea>';}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(ok,fallback);}else{fallback();}
+}
+app.addEventListener("click",function(ev){
+var b=ev.target.closest("button");if(!b)return;
+if(b.classList.contains("op")){choose(Number(b.getAttribute("data-o")));return;}
+if(b.id==="trbtn"){showTr=true;save();render();}
+else if(b.id==="next"){next();}
+else if(b.id==="stop"){stop();}
+else if(b.id==="copy"){copyWrong();}
+else if(b.id==="retryAll"){start(mixed());}
+else if(b.id==="retryWrong"){start(badList().map(function(r){return r.i;}));}
+else if(b.id==="retryCum"){start(cumulativeWrong());}
+});
+document.addEventListener("keydown",function(e){
+var dlg=document.getElementById("reset-dialog");if(dlg.open||finished||e.ctrlKey||e.metaKey||e.altKey)return;
+var k=e.key.toLowerCase(),tag=document.activeElement&&document.activeElement.tagName;
+if(answeredNow()){if(tag==="BUTTON"||tag==="TEXTAREA")return;if(k==="enter"||k==="arrowright"||k===" "){e.preventDefault();next();}return;}
+var idx="abcd".indexOf(k);if(idx<0)idx="1234".indexOf(k);
+if(idx>=0&&idx<Q[order[pos]].o.length){e.preventDefault();choose(idx);}
+else if(k==="t"&&!showTr){showTr=true;save();render();}
+});
+document.getElementById("reset-btn").addEventListener("click",function(){
+var d=document.getElementById("reset-dialog");if(d.open)return;d.returnValue="cancel";
+d.addEventListener("close",function(){if(d.returnValue==="ok"){try{localStorage.removeItem(KEY);}catch(e){}hist={};start(mixed());}},{once:true});
+d.showModal();
+});
+if(!load()){start(mixed());}else{render();}
+warn();
+</script>
+</body>
+</html>
