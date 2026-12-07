@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="midterm.css?v=20261012.2">
 <link rel="stylesheet" href="chapter6.css?v=20261022.2">
 <link rel="stylesheet" href="cheatsheet.css?v=20261112.1">
+<style>.cheat tr.key td{background:#fff8e6}.cheat tr.key td:first-child{border-left:4px solid #b58c2a;font-weight:600}.cheat .must{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:10px;background:#b58c2a;color:white;font-size:.72rem;font-weight:700;vertical-align:middle}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
@@ -55,11 +56,11 @@
 <h2 id="f9">1. Chapter 9: công thức cốt lõi</h2>
 <div class="scroll"><table>
 <tr><th>Công thức</th><th>Dùng khi</th></tr>
-<tr><td>$s=(y-t)-c$</td><td>mọi câu hỏi về saving. Chỉ $s$ phụ thuộc thuế hôm nay trực tiếp. Không đoán $s$, luôn tính bằng công thức này</td></tr>
-<tr><td>$c'=(y'-t')+(1+r)\,s$</td><td>tìm $c'$ khi biết $s$. $s<0$ thì $c'$ nhỏ hơn $y'-t'$</td></tr>
-<tr><td>$we=(y-t)+\dfrac{y'-t'}{1+r}$</td><td>xác định budget line dịch hay không. <b>Chia $(1+r)$ để về hiện tại</b></td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> $s=(y-t)-c$</td><td>mọi câu hỏi về saving. Chỉ $s$ phụ thuộc thuế hôm nay trực tiếp. Không đoán $s$, luôn tính bằng công thức này</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> $c'=(y'-t')+(1+r)\,s$</td><td>tìm $c'$ khi biết $s$. $s<0$ thì $c'$ nhỏ hơn $y'-t'$</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> $we=(y-t)+\dfrac{y'-t'}{1+r}$</td><td>xác định budget line dịch hay không. <b>Chia $(1+r)$ để về hiện tại</b></td></tr>
 <tr><td>$c+\dfrac{c'}{1+r}=we$</td><td>lifetime budget constraint: PV tiêu dùng bằng PV thu nhập khả dụng (Pool 9 câu 9)</td></tr>
-<tr><td>$c'=(1+r)(we-c)$</td><td>phương trình budget line. <b>Độ dốc $=-(1+r)$</b>, cắt trục $c'$ tại $(1+r)\,we$, cắt trục $c$ tại $we$</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> $c'=(1+r)(we-c)$</td><td>phương trình budget line. <b>Độ dốc $=-(1+r)$</b>, cắt trục $c'$ tại $(1+r)\,we$, cắt trục $c$ tại $we$</td></tr>
 <tr><td>$PV(x')=\dfrac{x'}{1+r}$, $\quad FV(x)=x(1+r)$</td><td>discounting. Trái phiếu 1 đô một kì hứa trả $(1+r)$ (Pool 9 câu 2)</td></tr>
 <tr><td>Opportunity cost của $c$ theo $c'$ $=1+r$</td><td>Pool 5 câu 2. Cũng là độ dốc budget line</td></tr>
 <tr><td>$MRS=-\dfrac{\Delta c'}{\Delta c}\Big|_{U}$ = độ dốc IC (lấy giá trị dương)</td><td>số $c'$ chịu bỏ để có thêm 1 đơn vị $c$. Tối ưu: tiếp xúc, $MRS=1+r$</td></tr>
@@ -72,9 +73,14 @@ Nếu chọn $c=120$: $s=100-120=-20$ (borrower), $c'=110+1.1(-20)=88$. Kiểm t
 <h3>Ngân sách chính phủ và Ricardian</h3>
 <div class="scroll"><table>
 <tr><th>Công thức hoặc quy tắc</th><th>Ghi chú</th></tr>
-<tr><td>$PV(\text{thuế})=PV(G)$</td><td>ngân sách liên thời gian của chính phủ (Pool 5 câu 6)</td></tr>
+<tr><td>Kì này: $G=T+D$, tức <b>debt</b> $D=G-T$ (deficit)</td><td>$D$ là trái phiếu chính phủ bán ra hôm nay. Thu thuế ít hơn chi thì phải vay. (Viết $D$ để khỏi lộn với $B$ của collateral)</td></tr>
+<tr><td>Kì sau: $G'+(1+r)D=T'$</td><td>thuế kì sau phải đủ trả chi tiêu kì sau <b>cộng gốc và lãi</b> của nợ</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> $G+\dfrac{G'}{1+r}=T+\dfrac{T'}{1+r}$</td><td>ngân sách liên thời gian của chính phủ: <b>PV thuế = PV chi tiêu</b> (Pool 5 câu 6). Ghép hai dòng trên, $D$ biến mất</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> $we=y+\dfrac{y'}{1+r}-\left(G+\dfrac{G'}{1+r}\right)$ (tính theo đầu người)</td><td>thay PV thuế bằng PV chi tiêu: <b>we chỉ phụ thuộc lifetime $G$</b>, không phụ thuộc lịch thuế. Đây là lý do Ricardian đúng ở Ch 9</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> $G,\ G'$ không đổi: $\Delta t'=-(1+r)\,\Delta t$</td><td>đổi lịch thuế (đổi debt). Cắt thuế hôm nay $\Delta$ thì thuế sau tăng $(1+r)\Delta$</td></tr>
+<tr><td><b>Government spending tăng</b> (lifetime $G$ tăng)</td><td>PV thuế phải tăng nên <b>we giảm</b>: $c$, $c'$, $U$ <b>giảm</b> (income effect âm). Khác với chỉ đổi debt, vì lượng $G$ thật sự đổi</td></tr>
 <tr><td>Government saving $=T-G$, private saving $=Y-T-C$</td><td>Ricardian đúng thì hai cái đổi ngược chiều bằng nhau (Pool 5 câu 8, đáp án D)</td></tr>
-<tr><td>Cắt thuế $X$ hôm nay thì năm sau tăng thuế $X(1+r)$</td><td>ví dụ: cắt 1000, $r=2\%$, năm sau tăng 1020 (Pool 9 câu 6)</td></tr>
+<tr><td>Cắt thuế $X$ hôm nay (debt tăng $X$) thì năm sau tăng thuế $X(1+r)$</td><td>ví dụ: cắt 1000, $r=2\%$, năm sau tăng 1020 (Pool 9 câu 6)</td></tr>
 <tr><td>Ricardian: $G$ không đổi, chỉ đổi lịch thuế thì <b>$c,\ c',\ U$ không đổi, chỉ $s$ đổi</b></td><td>đúng khi hộ và chính phủ <b>vay cùng điều kiện</b> (AYN). Đổi <b>lượng</b> $G$ thì có ảnh hưởng</td></tr>
 </table></div>
 
@@ -152,7 +158,7 @@ Nếu chọn $c=120$: $s=100-120=-20$ (borrower), $c'=110+1.1(-20)=88$. Kiểm t
 <h2 id="f10">6. Chapter 10: asymmetric information</h2>
 <div class="scroll"><table>
 <tr><th>Công thức</th><th>Dùng khi</th></tr>
-<tr><td>$1+r_2=\dfrac{1+r_1}{a}$</td><td><b>Phải thuộc.</b> Lender kì vọng $a(1+r_2)=1+r_1$, nên $r_2$ bù cho xác suất vỡ nợ</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> $1+r_2=\dfrac{1+r_1}{a}$</td><td><b>Phải thuộc.</b> Lender kì vọng $a(1+r_2)=1+r_1$, nên $r_2$ bù cho xác suất vỡ nợ</td></tr>
 <tr><td>Spread $r_2-r_1=(1+r_1)\left(\dfrac1a-1\right)$</td><td>$a$ giảm thì $r_2$ tăng, spread rộng. $a=1$ thì $r_2=r_1$ (về Ch 9)</td></tr>
 <tr><td>Vay $b$ hôm nay thì trả $b(1+r_2)=\dfrac{b(1+r_1)}{a}$ kì sau</td><td>chi phí vay ở period 1</td></tr>
 <tr><td>Lender: opportunity cost là $r_1$. Borrower: chi phí vay là $r_2$</td><td>blue box Applications</td></tr>
@@ -188,8 +194,8 @@ $r_1=2\%$, $a=0.96$: $1+r_2=\dfrac{1.02}{0.96}=1.0625$, nên $r_2=6.25\%$. Vay 1
 <h2 id="lc">7. Limited commitment và collateral</h2>
 <div class="scroll"><table>
 <tr><th>Công thức</th><th>Dùng khi</th></tr>
-<tr><td>Vay tối đa $B=PV(\text{collateral})$</td><td>budget line giống Ch 9 đến khi vay hết $B$, rồi cắt thẳng xuống</td></tr>
-<tr><td>Bound borrower: $c=(y-t)+B$, $\ c'=(y'-t')+H'-(1+r)B$, với $B=\dfrac{H'}{1+r}$ nên $c'=y'-t'$</td><td>$H'$ là tiền bán nhà kì sau (nhà là wealth, nằm trong thu nhập tương lai). Không điều chỉnh $s$ được nữa, $c$ bị "kẹp" ở mức này. Tiền bán nhà vừa đủ trả khoản vay $B$, nên $c'$ không phụ thuộc $B$ (phần suy từ mô hình, cô chưa nói)</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> Vay tối đa $B=PV(\text{collateral})$</td><td>budget line giống Ch 9 đến khi vay hết $B$, rồi cắt thẳng xuống</td></tr>
+<tr class="key"><td><span class="must">Phải thuộc</span> Bound borrower: $c=(y-t)+B$, $\ c'=(y'-t')+H'-(1+r)B$, với $B=\dfrac{H'}{1+r}$ nên $c'=y'-t'$</td><td>$H'$ là tiền bán nhà kì sau (nhà là wealth, nằm trong thu nhập tương lai). Không điều chỉnh $s$ được nữa, $c$ bị "kẹp" ở mức này. Tiền bán nhà vừa đủ trả khoản vay $B$, nên $c'$ không phụ thuộc $B$ (phần suy từ mô hình, cô chưa nói)</td></tr>
 <tr><td>Unbound borrower hoặc lender</td><td>như Ch 9, giới hạn vay không quan trọng</td></tr>
 </table></div>
 <div class="scroll"><table>
