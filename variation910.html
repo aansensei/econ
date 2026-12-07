@@ -36,6 +36,7 @@ header.top .sub{font-size:13px;color:var(--muted)}
 .verdict.right{background:var(--ok-bg);color:var(--ok-tx)}
 .verdict.wrong{background:var(--bad-bg);color:var(--bad-tx)}
 .qs{font-size:16px;margin:0 0 14px}
+.qn{display:flex;align-items:center;gap:4px;font-size:14px;margin:0 0 10px;color:var(--muted)}
 .op{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;margin:0 0 9px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:15px;cursor:pointer}
 .op:hover{border-color:var(--accent);background:var(--soft)}
 .op .k{font-weight:700;min-width:20px}
@@ -70,7 +71,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <body>
 <div class="wrap">
 <header class="top">
-<div><h1>Variation Chapter 9/10</h1><div class="sub">Câu đề cũ f16 và f19 không nằm trong pool, câu variant viết theo cách cô đổi đề ở Midterm 1 và 2, và câu Applications. Thứ tự câu và đáp án được xáo mỗi lần. Nguồn, pool liên quan và câu gốc chỉ hiện sau khi chọn đáp án. <a href="chapter910.html">Về trang Chapter 9/10</a>. Tiến độ tự lưu trong trình duyệt này.</div>
+<div><h1>Variation Chapter 9/10</h1><div class="sub">Câu đề cũ f16 và f19 không nằm trong pool, câu variant viết theo cách cô đổi đề ở Midterm 1 và 2, và câu Applications. Câu hiện thành một danh sách dài, làm câu nào trước cũng được. Thứ tự câu và đáp án được xáo mỗi lần. Nguồn, pool liên quan và câu gốc chỉ hiện sau khi chọn đáp án. <a href="chapter910.html">Về trang Chapter 9/10</a>. Tiến độ tự lưu trong trình duyệt này.</div>
 <div class="sets" id="sets"></div></div>
 <button class="btn danger" id="reset-btn" type="button">Xóa tiến độ</button>
 </header>
@@ -79,13 +80,14 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </div>
 <dialog id="reset-dialog"><form method="dialog"><h2 style="font-size:17px;margin:0 0 8px">Xóa toàn bộ tiến độ?</h2><p style="font-size:14px;margin:0 0 14px">Xóa các câu đã làm và lịch sử câu sai tích lũy của trang này trên trình duyệt này. Không thể hoàn tác.</p><div class="row"><button class="btn" value="cancel" autofocus>Hủy</button><button class="btn primary" value="ok">Xóa</button></div></form></dialog>
 <script>
-var T=["Đề cũ Ch 9","Đề cũ Ch 10","Pool variant","Applications","Shift và slope"];
+var T=["Đề cũ Ch 9","Đề cũ Ch 10","Pool variant","Applications","Shift và slope","Công thức variation"];
 var LESSON=[
 "<ul><li><b>we</b> = (y - t) + (y' - t')/(1 + r). Chỉ đổi lịch thuế (lifetime G không đổi) thì we không đổi: c, c', U giữ nguyên, s gánh hết (Ricardian).</li><li>r tăng: <b>borrower</b> có c giảm chắc, s tăng chắc, c' ambiguous, U giảm. <b>Lender</b> có c' tăng chắc, c và s ambiguous, U tăng. Biến nào sub và income cùng chiều thì chắc chắn.</li><li>r tăng làm PV thu nhập (we) giảm với mọi người, nhưng welfare lender vẫn tăng. Đừng lộn hai cái.</li><li>y tăng: c, c' tăng, s tăng. y' tăng: c, c' tăng, s giảm.</li><li>Cắt thuế vĩnh viễn mà G không đổi là không thể (PV thuế = PV G).</li></ul>",
 "<ul><li><b>Asymmetric info:</b> 1 + r2 = (1 + r1)/a. Chỉ borrower bị ảnh hưởng. Lender và người ở endowment point (kink) không đổi gì khi a đổi.</li><li><b>Limited commitment:</b> lãi suất vẫn là r, nhưng vay tối đa B = PV(collateral). Bound: c = (y - t) + B và c' = y' - t'. Unbound và lender giống Ch 9.</li><li>Collateral sinh ra vì <b>limited commitment</b>. Default premium sinh ra vì <b>asymmetric information</b>.</li><li>Kink chỉ có khi vay và gửi khác giá hoặc khác lượng. r &gt; 0 không tạo kink.</li><li>Credit friction: mpc lớn hơn, C procyclical hơn, học hành ít hơn mức tối ưu, chính sách (debt, student loans ở r1) có thể tăng welfare.</li></ul>",
 "<ul><li>Cô đổi đề theo 5 kiểu: <b>đảo option</b>, <b>đổi chiều shock</b> (tăng thành giảm), <b>đổi vai</b> (borrower thành lender, bound thành unbound), <b>tách câu nhiều ô thành MCQ</b>, và dạng <b>EXCEPT</b>.</li><li>Trước khi chọn: gạch chân vai (borrower, lender, bound, unbound), chiều shock, và chữ unchanged trong đề.</li><li>Pool 6 forecaster: cắt thuế thì c, c', U under, s over. Tăng thuế thì lật. Lender neither.</li><li>Pool 7 bound: thuế hôm nay vào c, thuế mai vào c'. Lender không đổi.</li><li>Pool 8 collateral tăng: borrowers c tăng, c' ambiguous. Lenders c và c' tăng.</li></ul>",
 "<ul><li>Asymmetric info: borrower trả r2, lender chỉ mất r1. r2 &gt; r1 nên đi học đắt hơn cho người nghèo, xã hội đầu tư giáo dục ít hơn, externality dương thấp hơn.</li><li>Limited commitment: không có nhà thì không có collateral, không vay được để đi học.</li><li>Federal student loans ở r1 có thể tăng welfare vì sửa market failure. College attendance tương quan dương với thu nhập cha mẹ.</li><li>Ch 8: trợ cấp giáo dục làm u giảm, hy sinh output hiện tại để có tăng trưởng cao hơn. Demand side là student loans, supply side là trợ cấp trường.</li><li>Ch 6: giáo dục tăng TFP thì đi lên trái dọc Beveridge curve. Match efficiency e tăng thì Beveridge curve dịch vào trong.</li><li>Sau 1987 displacement vượt reinstatement, lương thực tăng chậm hơn năng suất, nhất là manufacturing.</li></ul>",
-"<ul><li>c ở trục ngang, c' ở trục dọc. Độ dốc đường ngân sách là -(1+r). Cắt trục c tại we, cắt trục c' tại (1+r)we.</li><li><b>r đổi:</b> xoay quanh E (endowment point luôn mua được). r tăng thì dốc hơn: bên trái E (vùng lender) đường mới nằm cao hơn, bên phải E (vùng borrower) nằm thấp hơn.</li><li><b>we đổi</b> (y, y', thuế đổi thật, G đổi): dịch song song.</li><li><b>Chỉ dời lịch thuế</b> (lifetime G không đổi): đường đứng yên, E trượt dọc trên đường.</li><li><b>Asymmetric info:</b> gãy tại E. Trái dốc 1+r1, phải dốc 1+r2 = (1+r1)/a. a đổi thì chỉ nửa phải xoay.</li><li><b>Limited commitment:</b> cùng độ dốc với Ch 9 nhưng dừng tại c = (y - t) + B. Collateral tăng thì đường ra ngoài và điểm dừng dời sang phải.</li><li><b>IC:</b> coi trọng c hơn thì MRS tăng, IC dốc hơn. Coi trọng c' hơn thì MRS giảm, IC thoải hơn.</li></ul>"
+"<ul><li>c ở trục ngang, c' ở trục dọc. Độ dốc đường ngân sách là -(1+r). Cắt trục c tại we, cắt trục c' tại (1+r)we.</li><li><b>r đổi:</b> xoay quanh E (endowment point luôn mua được). r tăng thì dốc hơn: bên trái E (vùng lender) đường mới nằm cao hơn, bên phải E (vùng borrower) nằm thấp hơn.</li><li><b>we đổi</b> (y, y', thuế đổi thật, G đổi): dịch song song.</li><li><b>Chỉ dời lịch thuế</b> (lifetime G không đổi): đường đứng yên, E trượt dọc trên đường.</li><li><b>Asymmetric info:</b> gãy tại E. Trái dốc 1+r1, phải dốc 1+r2 = (1+r1)/a. a đổi thì chỉ nửa phải xoay.</li><li><b>Limited commitment:</b> cùng độ dốc với Ch 9 nhưng dừng tại c = (y - t) + B. Collateral tăng thì đường ra ngoài và điểm dừng dời sang phải.</li><li><b>IC:</b> coi trọng c hơn thì MRS tăng, IC dốc hơn. Coi trọng c' hơn thì MRS giảm, IC thoải hơn.</li></ul>",
+"<ul><li><b>MRS = MU(c)/MU(c')</b> (MU của c, trục ngang, ở trên). Tối ưu: MRS = 1+r.</li><li><b>Lifetime budget constraint:</b> c + c'/(1+r) = (y - t) + (y' - t')/(1+r) = we.</li><li>s = (y - t) - c. c' = (y' - t') + (1+r)s.</li><li>Chính phủ: G + G'/(1+r) = T + T'/(1+r). Debt D = G - T, kì sau T' = G' + (1+r)D. Cắt thuế Δ hôm nay thì năm sau tăng (1+r)Δ.</li><li>1 + r2 = (1 + r1)/a. r1 đổi 1 điểm thì r2 đổi 1/a điểm. Default premium = r2 - r1.</li><li>Limited commitment: B = PV(collateral) = giá nhà năm sau/(1+r). c max = (y - t) + B.</li><li>PV = giá trị năm sau/(1+r). 1 đơn vị c đổi được 1+r đơn vị c'.</li></ul>"
 ];
 var F16="Đề cũ Fall 2016 Exam 3, câu ",F19="Đề cũ Fall 2019 Midterm 3 (version 4), câu ",NP=" (không có trong pool)";
 var Q=[
@@ -178,53 +180,56 @@ var Q=[
 {g:4,src:"Variant dạng IC, viết theo Pool 1",how:"Đổi tình huống: so sánh hai nhóm người.",orig:"Pool 1 câu 1: savings rate giảm. Key: an exogenous increase in MRS, a steeper IC.",s:"Using the Chapter 9 model with c' on the vertical axis, if Americans save less than Europeans, then compared to Europeans, Americans can be represented by indifference curves that are",o:["steeper, with a higher MRS of c' into c","flatter, with a lower MRS of c' into c","the same, but with a steeper budget constraint","the same, but with a lower endowment of y"],a:0,e:"Save ít nghĩa là coi trọng c hơn: MRS cao hơn, IC dốc hơn. Mẹo: coi trọng c hơn thì IC dốc hơn và save ít đi."},
 {g:4,src:"Variant dạng shift, viết theo đề cũ f19 câu 30",how:"Đảo câu EXCEPT thành câu hỏi khi nào không có kink.",orig:"f19 câu 30: budget constraint could be kinked for all of these reasons EXCEPT. Key: the real interest rate is greater than zero.",s:"The budget constraint has the same slope on both sides of the endowment point in",o:["the Chapter 9 model with perfect information","the asymmetric information model","a model in which banks charge borrowers a default premium","a model in which lenders earn r1 but borrowers pay r2 > r1"],a:0,e:"Ch 9: vay và gửi cùng lãi r, nên hai bên cùng độ dốc 1+r, không gãy. Ba option còn lại thực chất là một: asymmetric info làm r2 > r1, nên đường gãy tại E."},
 {g:4,src:"Variant dạng shift, viết theo Pool 5 câu 2 và đề cũ f16 câu 37",how:"Hỏi điểm cắt trục.",orig:"Pool 5 câu 2: opportunity cost of c in terms of c' = 1+r. f16 câu 37: price of c' in terms of c = 1/(1+r).",s:"In the Chapter 9 model with c' on the vertical axis, the budget constraint meets the horizontal (c) axis at",o:["we","(1+r)we","y - t","y' - t'"],a:0,e:"Trên trục c thì c' = 0, nên c = we (tiêu hết wealth hôm nay). Trên trục c' thì c = 0, nên c' = (1+r)we. Hai điểm y - t và y' - t' là tọa độ của endowment point."},
-{g:4,src:"Variant dạng shift, viết theo đề cũ f19 câu 41",how:"Giải thích welfare bằng đồ thị.",orig:"f19 câu 41: increase in interest rates. Key: decreases welfare for borrowers and increases it for lenders.",s:"In the Chapter 9 model with c' on the vertical axis, after an increase in r, which of the following bundles on the original budget constraint is still affordable?",o:["The endowment point and a lender's original bundle","Only a borrower's original bundle","Every bundle on the original budget constraint","No bundle on the original budget constraint"],a:0,e:"r tăng thì đường xoay quanh E và dốc hơn. Bên trái E (vùng lender) đường mới nằm cao hơn, nên bundle cũ của lender vẫn mua được và lender không thể thiệt. Bên phải E (vùng borrower) đường mới nằm thấp hơn, nên bundle cũ của borrower không mua được nữa và borrower thiệt."}
+{g:4,src:"Variant dạng shift, viết theo đề cũ f19 câu 41",how:"Giải thích welfare bằng đồ thị.",orig:"f19 câu 41: increase in interest rates. Key: decreases welfare for borrowers and increases it for lenders.",s:"In the Chapter 9 model with c' on the vertical axis, after an increase in r, which of the following bundles on the original budget constraint is still affordable?",o:["The endowment point and a lender's original bundle","Only a borrower's original bundle","Every bundle on the original budget constraint","No bundle on the original budget constraint"],a:0,e:"r tăng thì đường xoay quanh E và dốc hơn. Bên trái E (vùng lender) đường mới nằm cao hơn, nên bundle cũ của lender vẫn mua được và lender không thể thiệt. Bên phải E (vùng borrower) đường mới nằm thấp hơn, nên bundle cũ của borrower không mua được nữa và borrower thiệt."},
+{g:5,src:"Công thức variation",orig:"Pool 1: 'MRS out of future consumption (c') into current consumption (c)'. Tăng MRS thì IC dốc hơn.",s:"Using the Chapter 9 model with c on the horizontal axis and c' on the vertical axis, the MRS of c' into c (the absolute value of the slope of the indifference curve) is equal to",o:["MU(c)/MU(c')","MU(c')/MU(c)","1/(1+r)","MU(c) × MU(c')"],a:0,e:"MRS = MU(c)/MU(c'): MU của c (trục ngang) ở trên. Nghĩa là phải bỏ bao nhiêu c' để có thêm 1 đơn vị c. c càng quý thì MRS càng lớn, IC càng dốc."},
+{g:5,src:"Công thức variation",orig:"Tối ưu: IC tiếp xúc đường ngân sách.",s:"At the optimal (interior) consumption bundle in the Chapter 9 model, the MRS of c' into c is equal to",o:["1+r","1/(1+r)","r","we"],a:0,e:"Tại điểm tối ưu, độ dốc IC bằng độ dốc đường ngân sách: MRS = 1+r. Bẫy: 1/(1+r) là giá của c' tính bằng c."},
+{g:5,src:"Công thức variation",rel:"Pool 9 câu 9",orig:"Pool 9 câu 9: PV of lifetime consumption = PV of lifetime disposable income.",s:"The consumer's lifetime budget constraint in the Chapter 9 model can be written as",o:["c + c'/(1+r) = (y - t) + (y' - t')/(1+r)","c + c' = y + y'","c + c'(1+r) = (y - t) + (y' - t')(1+r)","c + c'/(1+r) = y + y'/(1+r)"],a:0,e:"PV tiêu dùng = PV thu nhập khả dụng. Kì sau chia cho 1+r (quy về hiện tại). Option cuối quên thuế (gross income)."},
+{g:5,src:"Công thức variation",rel:"Pool 5 câu 6",orig:"Pool 5 câu 6: the present value of government spending must be equal to the present value of taxes.",s:"The government's present-value budget constraint can be written as",o:["G + G'/(1+r) = T + T'/(1+r)","G = T in each period","G + G' = T + T'","G + G'(1+r) = T + T'(1+r)"],a:0,e:"PV chi tiêu chính phủ = PV thuế. Chính phủ được vay (G khác T trong từng kì), nhưng cả đời phải cân."},
+{g:5,src:"Công thức variation (tính số)",orig:"we = (y - t) + (y' - t')/(1+r).",s:"Suppose y = 100, t = 20, y' = 110, t' = 0, and r = 10%. Lifetime wealth (we) is",o:["180","190","200","170"],a:0,e:"we = (100 - 20) + 110/1.1 = 80 + 100 = 180."},
+{g:5,src:"Công thức variation (tính số)",orig:"s = (y - t) - c và c' = (y' - t') + (1+r)s.",s:"Suppose y - t = 80, y' - t' = 110, r = 10%, and the consumer chooses c = 60. Future consumption c' is",o:["132","130","150","110"],a:0,e:"s = 80 - 60 = 20. c' = 110 + 1.1 × 20 = 110 + 22 = 132."},
+{g:5,src:"Công thức variation (tính số)",orig:"Giá: 1 đơn vị c đổi được 1+r đơn vị c'.",s:"If r = 25%, giving up one unit of current consumption allows how much additional future consumption?",o:["1.25","0.8","0.25","1"],a:0,e:"Để dành 1 đơn vị hôm nay, năm sau nhận 1 + r = 1.25. Chi phí cơ hội của c tính bằng c' là 1+r. Ngược lại, giá của c' tính bằng c là 1/(1+r) = 0.8."},
+{g:5,src:"Công thức variation (tính số)",orig:"Discounting: PV = giá trị tương lai / (1+r).",s:"At r = 10%, the present value of 110 units of consumption received next period is",o:["100","110","121","99"],a:0,e:"PV = 110 / 1.1 = 100."},
+{g:5,src:"Công thức variation (tính số)",rel:"Pool 9 câu 6",orig:"Pool 9 câu 6: r = 2%, cắt thuế 1 trillion thì năm sau tăng 1.02 trillion.",s:"Lifetime government spending is unchanged. If r = 4% and the government cuts taxes by $50 today, next year's taxes must rise by",o:["$52","$50","$48.08","$54"],a:0,e:"Chính phủ vay 50, năm sau trả cả gốc lẫn lãi: 50 × 1.04 = 52."},
+{g:5,src:"Công thức variation (tính số)",orig:"G = T + D. Kì sau: T' = G' + (1+r)D.",s:"This period G = 100 and T = 60. Next period G' = 50 and r = 5%. Next period's taxes T' must be",o:["92","90","50","42"],a:0,e:"Debt D = G - T = 40. Kì sau phải trả G' cộng nợ cả lãi: T' = 50 + 1.05 × 40 = 50 + 42 = 92."},
+{g:5,src:"Công thức variation (tính số)",rel:"Pool 5 câu 1",orig:"Pool 5 câu 1 và đề f16 câu 47: so sánh tiền nhận hôm nay và năm sau.",s:"With no credit market imperfections and r = 5%, a worker is indifferent between a $10,000 bonus now and a bonus of how much next year?",o:["$10,500","$10,000","$9,524","$15,000"],a:0,e:"10,000 gửi ngân hàng thành 10,000 × 1.05 = 10,500 năm sau. Hai lựa chọn cùng PV nên indifferent."},
+{g:5,src:"Công thức variation (tính số)",orig:"1 + r2 = (1 + r1)/a.",s:"In the asymmetric information model, r1 = 5% and the fraction of good borrowers is a = 0.84. The borrowing rate r2 is",o:["25%","5.25%","4.2%","20%"],a:0,e:"1 + r2 = 1.05/0.84 = 1.25, nên r2 = 25%."},
+{g:5,src:"Công thức variation (tính số)",orig:"1 + r2 = (1 + r1)/a.",s:"In the asymmetric information model, r1 = 8% and a = 0.9. The default premium r2 - r1 is",o:["12 percentage points","8 percentage points","0.9 percentage points","20 percentage points"],a:0,e:"1 + r2 = 1.08/0.9 = 1.2, nên r2 = 20%. Default premium = 20% - 8% = 12 điểm phần trăm. Bẫy: 20% là r2, không phải premium."},
+{g:5,src:"Công thức variation (tính số)",rel:"Pool 9 câu 4",orig:"Pool 9 câu 4: r1 tăng 1 đơn vị thì r2 tăng hơn 1 đơn vị.",s:"In the asymmetric information model with a = 0.8, if r1 rises by 1 percentage point, r2 rises by",o:["1.25 percentage points","1 percentage point","0.8 percentage points","0.2 percentage points"],a:0,e:"r2 đổi 1/a lần mức đổi của r1: 1/0.8 = 1.25 điểm phần trăm."},
+{g:5,src:"Công thức variation (tính số)",rel:"Pool 9 câu 11",orig:"Lecture 23/11: c max = (y - t) + PV(house).",s:"In the limited commitment model, a household has y - t = 50 and owns a house it will sell next period for 220. If r = 10%, the maximum current consumption is",o:["250","270","200","50"],a:0,e:"B = PV(collateral) = 220/1.1 = 200. c max = (y - t) + B = 50 + 200 = 250."},
+{g:5,src:"Công thức variation (tính số)",orig:"Bound: c = (y - t) + B, B = PV(collateral).",s:"A borrower is bound by the collateral constraint and r = 10%. If the value of the house sold next period rises by 11, current consumption rises by",o:["10","11","12.1","0"],a:0,e:"B = PV(collateral) tăng 11/1.1 = 10. Bound thì c tăng one-for-one theo B, nên c tăng 10."}
 ];
 var L=["A","B","C","D"];
-var KEY="econ302_var910_v1";
+var KEY="econ302_var910_v2";
 var FIXLAST=/^(all of|any of|none of)/i;
 var app=document.getElementById("app");
-var order=[],pos=0,results=[],finished=false,hist={},setG=-1,storageOk=true;
+var order=[],ans=[],finished=false,hist={},setG=-1,storageOk=true;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function perm(qi){var o=Q[qi].o,free=[],fixed=[];for(var j=0;j<o.length;j++){(FIXLAST.test(o[j])?fixed:free).push(j);}return shuffle(free).concat(fixed);}
 function ids(g){var a=[];for(var i=0;i<Q.length;i++){if(g<0||Q[i].g===g)a.push(i);}return a;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,order:order,pos:pos,results:results,finished:finished,hist:hist,setG:setG}));}catch(e){storageOk=false;warn();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:2,order:order,ans:ans,finished:finished,hist:hist,setG:setG}));}catch(e){storageOk=false;warn();}}
 function warn(){document.getElementById("warn").innerHTML=storageOk?"":'<p class="warn">Trình duyệt không cho lưu dữ liệu. Bài vẫn làm được, nhưng tiến độ sẽ mất khi đóng trang.</p>';}
 function validPerm(p,n){if(!Array.isArray(p)||p.length!==n)return false;var s={};for(var k=0;k<n;k++){if(!Number.isInteger(p[k])||p[k]<0||p[k]>=n||s[p[k]])return false;s[p[k]]=1;}return true;}
 function load(){
 try{
 var raw=localStorage.getItem(KEY);if(!raw)return false;
 var d=JSON.parse(raw);
-if(!d||d.v!==1||!Array.isArray(d.order)||!Array.isArray(d.results)||!d.order.length)return false;
+if(!d||d.v!==2||!Array.isArray(d.order)||!Array.isArray(d.ans)||!d.order.length||d.ans.length!==d.order.length)return false;
 var seen={};
-for(var a=0;a<d.order.length;a++){var it=d.order[a];if(!it||!Number.isInteger(it.i)||it.i<0||it.i>=Q.length||seen[it.i]||!validPerm(it.p,Q[it.i].o.length))return false;seen[it.i]=1;}
-if(!Number.isInteger(d.pos)||d.pos<0||d.pos>=d.order.length)return false;
-if(d.results.length<d.pos||d.results.length>d.pos+1)return false;
-for(var b=0;b<d.results.length;b++){var r=d.results[b];if(!r||r.i!==d.order[b].i||!Number.isInteger(r.c)||r.c<0||r.c>=Q[r.i].o.length)return false;}
-order=d.order;pos=d.pos;results=d.results;finished=!!d.finished;
+for(var a=0;a<d.order.length;a++){var it=d.order[a];if(!it||!Number.isInteger(it.i)||it.i<0||it.i>=Q.length||seen[it.i]||!validPerm(it.p,Q[it.i].o.length))return false;seen[it.i]=1;
+var v=d.ans[a];if(v!==null&&(!Number.isInteger(v)||v<0||v>=Q[it.i].o.length))return false;}
+order=d.order;ans=d.ans;finished=!!d.finished;
 hist=(d.hist&&typeof d.hist==="object")?d.hist:{};
 setG=(Number.isInteger(d.setG)&&d.setG>=-1&&d.setG<T.length)?d.setG:-1;
 return true;
 }catch(e){storageOk=false;warn();return false;}
 }
-function start(list,g){if(!list.length)return;order=shuffle(list).map(function(i){return {i:i,p:perm(i)};});pos=0;results=[];finished=false;if(g!==undefined)setG=g;save();renderSets();render();window.scrollTo(0,0);}
-function isOk(r){return Q[r.i].a===r.c;}
-function nOk(){return results.filter(isOk).length;}
-function answeredNow(){return results.length===pos+1;}
-function choose(k){
-if(finished||answeredNow())return;
-var it=order[pos],c=it.p[k];
-results.push({i:it.i,c:c});
-var h=hist[it.i]||{a:0,w:0};h.a++;if(Q[it.i].a!==c)h.w++;hist[it.i]=h;
-save();render();
-}
-function next(){
-if(!answeredNow())return;
-if(pos===order.length-1){finished=true;}else{pos++;}
-save();render();window.scrollTo(0,0);
-}
-function stop(){if(!results.length)return;order=order.slice(0,results.length);pos=order.length-1;finished=true;save();render();window.scrollTo(0,0);}
-function dots(){var s='<div class="dots" aria-hidden="true">';for(var k=0;k<order.length;k++){var c=k<results.length?(isOk(results[k])?"d-ok":"d-bad"):(k===pos?"d-cur":"");s+='<i class="'+c+'"></i>';}return s+'</div>';}
+function start(list,g){if(!list.length)return;order=shuffle(list).map(function(i){return {i:i,p:perm(i)};});ans=order.map(function(){return null;});finished=false;if(g!==undefined)setG=g;save();renderSets();render();window.scrollTo(0,0);}
+function okAt(k){return ans[k]!==null&&Q[order[k].i].a===ans[k];}
+function answered(){var a=[];for(var k=0;k<order.length;k++){if(ans[k]!==null)a.push(k);}return a;}
+function nOk(){return answered().filter(okAt).length;}
+function dots(){var s='<div class="dots" aria-hidden="true">';for(var k=0;k<order.length;k++){var c=ans[k]===null?"":(okAt(k)?"d-ok":"d-bad");s+='<i class="'+c+'"></i>';}return s+'</div>';}
+function statusHtml(){var n=answered().length;return '<div class="srow"><div><b>Đã làm '+n+' / '+order.length+'</b><span class="tag">'+(setG<0?"Tất cả":T[setG])+'</span></div><div class="score"><span class="s-ok">✓ '+nOk()+'</span><span class="s-bad">✗ '+(n-nOk())+'</span></div></div>'+dots();}
+function updateStatus(){var s=document.getElementById("status");if(s)s.innerHTML=statusHtml();}
 function letterOf(it,orig){return L[it.p.indexOf(orig)];}
 function srcBox(q){
 var h='<div class="src"><p><b>Nguồn:</b> '+q.src+'</p>';
@@ -233,47 +238,61 @@ if(q.orig)h+='<p><b>Câu gốc:</b> '+q.orig+'</p>';
 if(q.how)h+='<p><b>Cô đổi gì:</b> '+q.how+'</p>';
 return h+'</div>';
 }
-function renderQuestion(){
-var it=order[pos],q=Q[it.i],done=answeredNow(),r=done?results[pos]:null,ok=done&&isOk(r);
-var h='<div class="status"><div class="srow"><div><b>Câu '+(pos+1)+' / '+order.length+'</b><span class="tag">'+T[q.g]+'</span></div><div class="score"><span class="s-ok">✓ '+nOk()+'</span><span class="s-bad">✗ '+(results.length-nOk())+'</span></div></div>'+dots()+'</div>';
-h+='<section class="card '+(done?(ok?"right":"wrong"):"")+(done?" locked":"")+'">';
-if(done){h+=ok?'<div class="verdict right" id="verdict" role="status"><b>✓ ĐÚNG</b></div>':'<div class="verdict wrong" id="verdict" role="status"><b>✗ SAI</b><span>Đáp án đúng là <b>'+letterOf(it,q.a)+'</b>. Bạn đã chọn '+letterOf(it,r.c)+'.</span></div>';}
+function card(k){
+var it=order[k],q=Q[it.i],done=ans[k]!==null,ok=done&&okAt(k);
+var h='<section class="card'+(done?(ok?" right":" wrong")+" locked":"")+'" id="q'+k+'">';
+h+='<p class="qn"><b>Câu '+(k+1)+'</b><span class="tag">'+T[q.g]+'</span></p>';
+if(done){h+=ok?'<div class="verdict right" role="status"><b>✓ ĐÚNG</b></div>':'<div class="verdict wrong" role="status"><b>✗ SAI</b><span>Đáp án đúng là <b>'+letterOf(it,q.a)+'</b>. Bạn đã chọn '+letterOf(it,ans[k])+'.</span></div>';}
 h+='<p class="qs">'+q.s+'</p>';
-for(var k=0;k<it.p.length;k++){
-var j=it.p[k],c="op",mark="";
-if(done){if(j===q.a){c+=" ok";mark='<span class="mark">✓ Đáp án đúng</span>';}else if(j===r.c){c+=" bad";mark='<span class="mark">✗ Bạn chọn</span>';}else{c+=" dim";}}
-h+='<button class="'+c+'" type="button" data-o="'+k+'"><span class="k">'+L[k]+'</span><span class="t">'+q.o[j]+'</span>'+mark+'</button>';
+for(var d=0;d<it.p.length;d++){
+var j=it.p[d],c="op",mark="";
+if(done){if(j===q.a){c+=" ok";mark='<span class="mark">✓ Đáp án đúng</span>';}else if(j===ans[k]){c+=" bad";mark='<span class="mark">✗ Bạn chọn</span>';}else{c+=" dim";}}
+h+='<button class="'+c+'" type="button" data-k="'+k+'" data-o="'+d+'"><span class="k">'+L[d]+'</span><span class="t">'+q.o[j]+'</span>'+mark+'</button>';
 }
-if(done){h+='<p class="ex">'+q.e+'</p>'+srcBox(q)+'<div class="row"><button class="btn primary" type="button" id="next">'+(pos===order.length-1?"Xem kết quả":"Câu tiếp")+'</button><button class="btn" type="button" id="stop">Dừng và xem kết quả</button></div>';}
-h+='<p class="hint">Phím tắt: A đến D hoặc 1 đến 4 để chọn, Enter để qua câu.</p></section>';
+if(done){h+='<p class="ex">'+q.e+'</p>'+srcBox(q);}
+return h+'</section>';
+}
+function renderList(){
+var h='<div class="status" id="status">'+statusHtml()+'</div>';
+for(var k=0;k<order.length;k++){h+=card(k);}
+h+='<div class="row"><button class="btn primary" type="button" id="finish">Xem kết quả</button><button class="btn" type="button" id="retryAll">Làm lại bộ này (xáo mới)</button></div>';
 app.innerHTML=h;
-if(done){var v=document.getElementById("verdict");if(v&&v.scrollIntoView)v.scrollIntoView({block:"nearest"});}
 }
-function badList(){return results.filter(function(r){return !isOk(r);});}
+function choose(k,d){
+if(finished||ans[k]!==null)return;
+var it=order[k],c=it.p[d];
+ans[k]=c;
+var h=hist[it.i]||{a:0,w:0};h.a++;if(Q[it.i].a!==c)h.w++;hist[it.i]=h;
+save();
+var el=document.getElementById("q"+k);if(el)el.outerHTML=card(k);
+updateStatus();
+}
+function wrongIds(){return answered().filter(function(k){return !okAt(k);}).map(function(k){return order[k].i;});}
 function cumulativeWrong(){return ids(setG).filter(function(i){return hist[i]&&hist[i].w>0;});}
 function renderResult(){
-var stats=T.map(function(name,g){var rs=results.filter(function(r){return Q[r.i].g===g;});return {g:g,name:name,n:rs.length,ok:rs.filter(isOk).length};}).filter(function(x){return x.n>0;});
+var done=answered();
+var stats=T.map(function(name,g){var ks=done.filter(function(k){return Q[order[k].i].g===g;});return {g:g,name:name,n:ks.length,ok:ks.filter(okAt).length};}).filter(function(x){return x.n>0;});
 stats.sort(function(a,b){return a.ok/a.n-b.ok/b.n;});
-var h='<div class="status"><div class="srow"><div><b>Kết quả</b></div><div class="score"><span class="s-ok">✓ '+nOk()+'</span><span class="s-bad">✗ '+(results.length-nOk())+'</span></div></div>'+dots()+'</div>';
-h+='<section class="card"><p class="qs"><b>Điểm: '+nOk()+'/'+results.length+'</b>. Chủ đề yếu nhất xếp trên cùng.</p>';
+var h='<div class="status"><div class="srow"><div><b>Kết quả</b></div><div class="score"><span class="s-ok">✓ '+nOk()+'</span><span class="s-bad">✗ '+(done.length-nOk())+'</span></div></div>'+dots()+'</div>';
+h+='<section class="card"><p class="qs"><b>Điểm: '+nOk()+'/'+done.length+'</b> (đã làm '+done.length+' trên '+order.length+' câu). Chủ đề yếu nhất xếp trên cùng.</p>';
 stats.forEach(function(x){var pct=Math.round(x.ok/x.n*100);var col=pct>=80?"var(--ok-bd)":pct>=60?"#f2a600":"var(--bad-bd)";h+='<div class="tp"><span>'+x.name+'</span><span>'+x.ok+'/'+x.n+'</span></div><div class="tb"><i style="width:'+pct+'%;background:'+col+'"></i></div>';});
 h+='</section>';
 stats.filter(function(x){return x.ok<x.n;}).forEach(function(x){h+='<section class="card"><p class="qs"><span class="tag" style="margin:0 8px 0 0">Ôn lại</span><b>'+x.name+'</b></p><div class="ls">'+LESSON[x.g]+'</div></section>';});
-var bad=badList(),cum=cumulativeWrong();
-h+='<div class="row">';
+var bad=wrongIds(),cum=cumulativeWrong();
+h+='<div class="row"><button class="btn" type="button" id="back">Quay lại danh sách</button>';
 if(bad.length){h+='<button class="btn primary" type="button" id="copy">Sao chép câu sai để gửi Claude</button><button class="btn" type="button" id="retryWrong">Làm lại câu sai</button>';}
 if(cum.length){h+='<button class="btn" type="button" id="retryCum">Làm các câu từng sai ('+cum.length+')</button>';}
 h+='<button class="btn" type="button" id="retryAll">Làm lại bộ này</button></div><div id="copied"></div>';
 app.innerHTML=h;
 }
-function render(){if(finished)renderResult();else renderQuestion();}
+function render(){if(finished)renderResult();else renderList();}
 function renderSets(){
 var h='<button type="button" data-g="-1" class="'+(setG===-1?"on":"")+'">Tất cả ('+Q.length+')</button>';
 for(var g=0;g<T.length;g++){h+='<button type="button" data-g="'+g+'" class="'+(setG===g?"on":"")+'">'+T[g]+' ('+ids(g).length+')</button>';}
 document.getElementById("sets").innerHTML=h;
 }
 function copyWrong(){
-var msg="Kết quả Variation Ch 9/10: "+nOk()+"/"+results.length+". Câu sai: "+badList().map(function(r){var q=Q[r.i];return "["+T[q.g]+", "+q.src+"] "+q.s+" (chọn: "+q.o[r.c]+"; đúng: "+q.o[q.a]+")";}).join(" | ")+". Phân tích tôi hay lộn gì và giảng kĩ.";
+var msg="Kết quả Variation Ch 9/10: "+nOk()+"/"+answered().length+". Câu sai: "+answered().filter(function(k){return !okAt(k);}).map(function(k){var q=Q[order[k].i];return "["+T[q.g]+", "+q.src+"] "+q.s+" (chọn: "+q.o[ans[k]]+"; đúng: "+q.o[q.a]+")";}).join(" | ")+". Phân tích tôi hay lộn gì và giảng kĩ.";
 var box=document.getElementById("copied");
 function ok(){box.innerHTML='<p class="note">Đã sao chép. Dán vào chat với Claude.</p>';}
 function fallback(){var ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();var done=false;try{done=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);if(done){ok();}else{box.innerHTML='<p class="warn">Không sao chép tự động được. Bôi đen đoạn dưới và copy tay.</p><textarea style="width:100%;height:120px" readonly>'+msg.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</textarea>';}}
@@ -282,20 +301,13 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 document.getElementById("sets").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var g=Number(b.getAttribute("data-g"));start(ids(g),g);});
 app.addEventListener("click",function(ev){
 var b=ev.target.closest("button");if(!b)return;
-if(b.classList.contains("op")){choose(Number(b.getAttribute("data-o")));return;}
-if(b.id==="next"){next();}
-else if(b.id==="stop"){stop();}
+if(b.classList.contains("op")){choose(Number(b.getAttribute("data-k")),Number(b.getAttribute("data-o")));return;}
+if(b.id==="finish"){finished=true;save();render();window.scrollTo(0,0);}
+else if(b.id==="back"){finished=false;save();render();window.scrollTo(0,0);}
 else if(b.id==="copy"){copyWrong();}
 else if(b.id==="retryAll"){start(ids(setG));}
-else if(b.id==="retryWrong"){start(badList().map(function(r){return r.i;}));}
+else if(b.id==="retryWrong"){start(wrongIds());}
 else if(b.id==="retryCum"){start(cumulativeWrong());}
-});
-document.addEventListener("keydown",function(e){
-var dlg=document.getElementById("reset-dialog");if(dlg.open||finished||e.ctrlKey||e.metaKey||e.altKey)return;
-var k=e.key.toLowerCase(),tag=document.activeElement&&document.activeElement.tagName;
-if(answeredNow()){if(tag==="BUTTON"||tag==="TEXTAREA")return;if(k==="enter"||k==="arrowright"||k===" "){e.preventDefault();next();}return;}
-var idx="abcd".indexOf(k);if(idx<0)idx="1234".indexOf(k);
-if(idx>=0&&idx<order[pos].p.length){e.preventDefault();choose(idx);}
 });
 document.getElementById("reset-btn").addEventListener("click",function(){
 var d=document.getElementById("reset-dialog");if(d.open)return;d.returnValue="cancel";
