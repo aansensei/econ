@@ -32,7 +32,7 @@
 <li><b>Pool 9 câu 16 đến 19 đã bị bỏ</b> khỏi quiz (cô chưa dạy kịp, thấy chỉ cần học thuộc đáp án).</li>
 </ul></div>
 <nav class="jump" aria-label="Chuyển nhanh">
- <a href="#sym">Ký hiệu</a><a href="#f9">Công thức Ch 9</a><a href="#shape">Shift, xoay, IC</a><a href="#se">Sub và Income</a><a href="#we">Cú sốc thuế</a><a href="#r">Đổi r</a><a href="#f10">Ch 10 asym</a><a href="#lc">Limited commitment</a><a href="#fc">Forecaster</a><a href="#app">Applications</a><a href="#mistakes">Hay sai</a>
+ <a href="#sym">Ký hiệu</a><a href="#f9">Công thức Ch 9</a><a href="#shape">Shift, xoay, IC</a><a href="#se">Sub và Income</a><a href="#we">Cú sốc thuế</a><a href="#r">Đổi r</a><a href="#f10">Ch 10 asym</a><a href="#lc">Limited commitment</a><a href="#bound">Bound vs unbound</a><a href="#pool9">Pool 9</a><a href="#fc">Forecaster</a><a href="#app">Applications</a><a href="#mistakes">Hay sai</a>
 </nav>
 
 <h2 id="sym">0. Đọc đề: ký hiệu</h2>
@@ -47,6 +47,8 @@
 <tr><td>$r$</td><td>lãi suất thực (Ch 9, thị trường hoàn hảo)</td></tr>
 <tr><td>$r_1,\ r_2$</td><td>Ch 10: $r_1$ là lãi suất không rủi ro (lender nhận), $r_2$ là lãi suất rủi ro (borrower trả)</td></tr>
 <tr><td>$a$</td><td>Ch 10: xác suất người vay trả nợ (tỉ lệ good borrowers)</td></tr>
+<tr><td>Welfare impact</td><td>cú sốc làm household sướng hơn hay khổ hơn bao nhiêu (đo bằng $U$). Recession có "welfare impact bigger" ở Ch 10 vì vay đắt nên $c$ không được làm mượt</td></tr>
+<tr><td>Government debt</td><td>nợ chính phủ. Tăng debt = cắt thuế hôm nay, tăng thuế sau (có lãi $r_1$), $G$ không đổi, tức chính phủ cho bạn vay ở $r_1$</td></tr>
 <tr><td>$B$</td><td>Ch 10 limited commitment: mức vay tối đa. Trong Pool 5 câu 1 thì $b$ chỉ là một số tiền, không phải $b$ ở Ch 6 hay Ch 8</td></tr>
 </table></div>
 
@@ -205,6 +207,107 @@ $r_1=2\%$, $a=0.96$: $1+r_2=\dfrac{1.02}{0.96}=1.0625$, nên $r_2=6.25\%$. Vay 1
 </table></div>
 <p>Collateral <b>tăng</b> thì đảo hết hướng. Key Pool 8 câu 1: borrowers $c$ tăng, $c'$ ambiguous, lenders $c$ và $c'$ tăng. Pool 9 câu 11: bound thì $c$ tăng một đổi một. Pool 9 câu 13: unbound thì $c$ và $c'$ cùng tăng.</p>
 <div class="trap"><b>Bẫy:</b> Pool 7 câu 1 và 2 coi borrower <b>đang bound</b> (cô xác nhận qua mail, chữ chính xác hơn là "wish they could borrow more than"). Câu 3 và 4 là lender. Đáp án "$c$ tăng và $c'$ giảm" ở Pool 9 câu 11 là <b>sai</b>.</div>
+
+<h2 id="bound">7b. Bound hay unbound, và đừng lộn asym với limited commitment</h2>
+<h3>Bound và unbound là gì (bound = constrained, unbound = unconstrained)</h3>
+<ul>
+<li><b>Bound (constrained):</b> muốn vay <b>nhiều hơn $B$</b> nhưng bị chặn, nên đứng ở <b>góc</b> $c=(y-t)+B$ (chỗ budget line cắt thẳng xuống). Từ khoá trong đề: "bound", "constrained", "at the kink", "wish they could borrow more than the PV of collateral".</li>
+<li><b>Unbound:</b> điểm tối ưu nằm <b>trong</b> phần budget line còn dùng được, hạn mức $B$ không chạm tới. <b>Lender luôn unbound</b> (họ gửi tiền, không vay).</li>
+<li>Câu chỉ nói "borrowers" khi đổi collateral là <b>nhóm gộp</b> cả bound lẫn unbound (xem bảng ambiguous bên dưới).</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Cú sốc</th><th>Unbound (và lender): <b>giống Ch 9</b></th><th>Bound: bị kẹp ở góc</th></tr>
+<tr><td>Công thức</td><td>giải như Ch 9, $B$ không ảnh hưởng hành vi</td><td>$c=(y-t)+B$ và $c'=y'-t'$ (suy từ mô hình)</td></tr>
+<tr><td>Thuế tạm thời, lifetime $G$ không đổi</td><td>$c,\ c',\ U$ <b>không đổi</b>, chỉ $s$ đổi (Ricardian đúng)</td><td>tăng thuế hôm nay: $c\downarrow,\ c'\uparrow,\ U\downarrow$. Cắt thuế hôm nay: $c\uparrow,\ c'\downarrow,\ U\uparrow$ (Ricardian <b>fail</b>)</td></tr>
+<tr><td>$y-t$ (thu nhập hôm nay) tăng</td><td>$c$ và $c'$ cùng tăng (smoothing)</td><td>$c$ tăng <b>một đổi một</b>, $c'$ không đổi (suy)</td></tr>
+<tr><td>$y'-t'$ (thu nhập tương lai) tăng</td><td>$c$ và $c'$ cùng tăng</td><td>$c$ <b>không đổi</b> (không vay thêm được, cô gọi là "less than perfect information"), $c'$ tăng một đổi một</td></tr>
+<tr><td>Collateral tăng</td><td>$c$ và $c'$ cùng tăng (wealth tăng, Pool 9 câu 13)</td><td>$c$ tăng <b>một đổi một</b> (Pool 9 câu 11), $c'$ không đổi (suy)</td></tr>
+</table></div>
+<p><b>Trả lời "unbound có giống Ch 9 không?":</b> <b>Có.</b> Hạn mức không chạm tới thì mô hình thu về Ch 9, nên dùng được mọi quy tắc Pool 4 và Ricardian. Riêng <b>collateral đổi giá</b> vẫn làm đổi wealth, nên unbound vẫn có $c$ và $c'$ đổi cùng chiều (income effect thuần).</p>
+<p><b>Bound thì sao:</b> không còn lực nào ngược nhau vì mọi thứ bị kẹp ở góc. Một cú sốc chỉ đẩy một hướng, nên đáp án <b>có hướng rõ</b>, không ambiguous.</p>
+
+<h3>Unbound chi tiết: lender và borrower, từng cú sốc</h3>
+<p>Unbound gồm <b>lender</b> (luôn unbound, $s>0$) và <b>borrower chưa chạm hạn mức</b> ($s<0$). Cả hai dùng <b>cùng một bộ quy tắc Ch 9</b>.</p>
+<div class="scroll"><table>
+<tr><th>Cú sốc (unbound)</th><th>$c$</th><th>$c'$</th><th>$U$</th><th>$s$</th></tr>
+<tr><td>Thuế tạm thời (cắt hoặc tăng, lifetime $G$ không đổi)</td><td>không đổi</td><td>không đổi</td><td>không đổi</td><td>cắt: tăng. Tăng thuế: giảm</td></tr>
+<tr><td>$y-t$ tăng (we tăng)</td><td class="up">tăng</td><td class="up">tăng</td><td class="up">tăng</td><td class="up">tăng</td></tr>
+<tr><td>$y'-t'$ tăng (we tăng)</td><td class="up">tăng</td><td class="up">tăng</td><td class="up">tăng</td><td class="down">giảm</td></tr>
+<tr><td>Collateral tăng (Pool 9 câu 13)</td><td class="up">tăng</td><td class="up">tăng</td><td class="up">tăng</td><td class="down">giảm</td></tr>
+<tr><td>Collateral giảm</td><td class="down">giảm</td><td class="down">giảm</td><td class="down">giảm</td><td class="up">tăng</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>$r$ tăng (như Ch 9, mục 5)</th><th>$c$</th><th>$c'$</th><th>Vì sao</th></tr>
+<tr><td>Lender unbound</td><td>ambiguous</td><td class="up">tăng chắc</td><td>sub ($c\downarrow,\ c'\uparrow$) ngược income dương ở $c$, cùng chiều ở $c'$</td></tr>
+<tr><td>Borrower unbound</td><td class="down">giảm chắc</td><td>ambiguous</td><td>sub và income âm cùng chiều ở $c$, ngược chiều ở $c'$</td></tr>
+</table></div>
+<p><b>Mẹo:</b> unbound thì <b>we đổi là tất cả đổi cùng chiều</b>, we không đổi (chỉ dời thời điểm) thì <b>chỉ $s$ đổi</b>. Khi $r$ đổi: sub và income <b>cùng hướng thì chắc, ngược hướng thì ambiguous</b>. Lender và borrower unbound chỉ khác dấu $s$ và chỗ ambiguous khi $r$ đổi.</p>
+<div class="rule"><b>Chứng minh bound, cắt thuế hôm nay $\Delta$</b> (Pool 7 câu 2, key: $c$ tăng, $c'$ giảm, $U$ tăng, Ricardian failure). Bound thì $c=(y-t)+B$ và $c'=(y'-t')$, $B$ không đổi vì collateral không đổi. Thuế hôm nay giảm $\Delta$ thì thuế sau tăng $(1+r)\Delta$: $c\to c+\Delta$, $c'\to c'-(1+r)\Delta$. Vì $s=(y-t)-c=-B$ nên $s$ không đổi. $U$ tăng vì họ vốn muốn đổi $c'$ lấy $c$ mà bị chặn. Không có lực ngược nhau nên $c'$ không ambiguous.</div>
+
+<h3>Government debt: đọc đề thế nào</h3>
+<p><b>Government debt</b> là tiền chính phủ vay (bán trái phiếu) mà chưa trả. Trong đề, ba cách nói sau là <b>một chuyện</b> (lifetime $G$ không đổi, lifetime wealth không đổi):</p>
+<ul>
+<li>government debt <b>increases</b> = thuế hôm nay <b>giảm</b>, thuế sau <b>tăng</b> (thêm lãi $r_1$) = <b>chính phủ cho bạn vay ở $r_1$</b></li>
+<li>government debt <b>decreases</b> = thuế hôm nay <b>tăng</b>, thuế sau <b>giảm</b> (đảo hết hướng)</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Debt tăng. Ai?</th><th>$c$</th><th>$c'$</th><th>$s$</th><th>$U$</th></tr>
+<tr><td>Ch 9, lender, unbound</td><td>không đổi</td><td>không đổi</td><td class="up">tăng</td><td>không đổi</td></tr>
+<tr><td>Borrower, asym info</td><td class="up">tăng</td><td>ambiguous</td><td>ambiguous</td><td class="up">tăng</td></tr>
+<tr><td>Bound borrower</td><td class="up">tăng</td><td class="down">giảm</td><td>không đổi</td><td class="up">tăng</td></tr>
+</table></div>
+<p><b>Ba bước:</b> (1) đổi câu sang thuế như trên, (2) hỏi model nào và người nào (3) tra bảng. Nếu đề nói <b>$G$ tăng</b> hoặc cắt thuế <b>vĩnh viễn không tăng bù</b> thì không còn là "chỉ dời thời điểm", lifetime wealth đổi nên $c$ và $c'$ đều đổi.</p>
+
+<h3>Budget line bị kink: lý do nào KHÔNG làm gãy (câu EXCEPT)</h3>
+<div class="scroll"><table>
+<tr><th>Lý do</th><th>Gãy?</th><th>Vì sao</th></tr>
+<tr><td>real interest rate $>0$</td><td><b>Không</b></td><td>chỉ quyết định độ dốc $-(1+r)$, vay và gửi cùng $r$ thì đường vẫn thẳng</td></tr>
+<tr><td>costs to banks from lending and borrowing</td><td>Có</td><td>lãi vay cao hơn lãi gửi, hai độ dốc khác nhau</td></tr>
+<tr><td>asymmetric information</td><td>Có</td><td>$r_2>r_1$, gãy tại $E$</td></tr>
+<tr><td>limited commitment</td><td>Có</td><td>đến mức vay $B$ thì cắt thẳng xuống</td></tr>
+</table></div>
+<p><b>Mẹo:</b> kink khi <b>vay khác gửi</b>, về <b>giá</b> (hai lãi suất) hoặc <b>lượng</b> (hạn mức). Lãi suất lớn hay nhỏ chỉ làm đường dốc hơn hay thoải hơn.</p>
+
+<h3>Chắc chắn hay ambiguous: gom một chỗ</h3>
+<div class="scroll"><table>
+<tr><th>Tình huống</th><th>Chắc chắn</th><th>Ambiguous</th><th>Vì sao</th></tr>
+<tr><td>Bound borrower (bất kì cú sốc nào ở bảng trên)</td><td>mọi biến có hướng rõ</td><td>không có</td><td>kẹp ở góc, chỉ một lực</td></tr>
+<tr><td>Unbound hoặc lender, thuế tạm thời</td><td>$c,\ c',\ U$ không đổi, $s$ ngược chiều thuế</td><td>không có</td><td>Ch 9</td></tr>
+<tr><td>Collateral đổi, câu gộp "borrowers" (Pool 8 câu 1)</td><td>$c$ cùng chiều collateral</td><td><b>$c'$</b></td><td>gộp bound ($c'$ không đổi) với unbound ($c'$ đổi theo)</td></tr>
+<tr><td>Collateral đổi, lenders</td><td>$c$ và $c'$ cùng chiều collateral</td><td>không có</td><td>wealth thuần</td></tr>
+<tr><td>Asym info, borrower, cắt thuế tạm thời</td><td>$c$ tăng, $U$ tăng, và $\Delta s$ <b>nhỏ hơn mức cắt thuế</b> (vì $\Delta s=\Delta T-\Delta c$)</td><td><b>$c'$ và dấu của $s$</b></td><td>sub effect ($r_2\to r_1$ trên một khoảng vay) và income effect ngược chiều nhau ở $c'$</td></tr>
+<tr><td>Asym info, lender</td><td>không đổi ($s$ tăng)</td><td>không có</td><td>lender luôn nhận $r_1$, giống Ch 9</td></tr>
+</table></div>
+<div class="rule"><b>Quy tắc nhớ:</b> ambiguous chỉ xuất hiện khi (1) <b>hai lực ngược nhau</b> (sub vs income, ở asym info) hoặc (2) câu <b>gộp hai loại người</b> (bound với unbound). Bound thuần thì không có lực ngược, nên $c'$ ở limited commitment <b>có hướng</b>, còn $c'$ của borrower ở asym info thì <b>ambiguous</b>. Đây là chỗ hay lộn nhất.</div>
+
+<h3>So sánh ba mô hình (lộn asym với limited commitment thì xem bảng này)</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Ch 9</th><th>Ch 10 asym info</th><th>Ch 10 limited commitment</th></tr>
+<tr><td>Vấn đề</td><td>không có</td><td>lender không phân biệt được good và bad borrower</td><td>không ai biết $y'$, nên phải có collateral</td></tr>
+<tr><td>Đổi cái gì</td><td>không</td><td><b>GIÁ</b>: borrower trả $r_2>r_1$</td><td><b>LƯỢNG</b>: vay tối đa $B$, lãi vẫn $r$</td></tr>
+<tr><td>Budget line</td><td>một đường dốc $1+r$</td><td><b>kink</b> tại $E$, bên phải dốc hơn ($1+r_2$)</td><td>như Ch 9 đến $B$, rồi <b>cắt thẳng xuống</b></td></tr>
+<tr><td>Ai bị ảnh hưởng</td><td>không ai</td><td>mọi borrower</td><td>chỉ borrower <b>bound</b></td></tr>
+<tr><td>Chữ nhận ra trong đề</td><td>perfect information</td><td>$r_2$, spread, $a$, default rate, character của borrower</td><td>collateral, bound, constrained, house price, limited commitment</td></tr>
+<tr><td>Cắt thuế tạm thời, borrower</td><td>$c,\ c',\ U$ không đổi, $s$ tăng</td><td>$c$ tăng chắc, $c'$ và $s$ ambiguous, $U$ tăng</td><td>bound: $c$ tăng, $c'$ giảm, $U$ tăng</td></tr>
+<tr><td>Cắt thuế = khoản vay</td><td>không có ý nghĩa (Ricardian đúng)</td><td>vay ở $r_1$ thay vì $r_2$</td><td>khoản vay mà họ không vay được ở thị trường tư</td></tr>
+<tr><td>Ricardian</td><td>đúng</td><td>fail (với borrower)</td><td>fail (chỉ với bound)</td></tr>
+</table></div>
+<div class="trap"><b>Bẫy lộn mô hình:</b> thấy "borrower" mà <b>không có</b> chữ collateral thì là <b>asym info</b>, nghĩ tới $r_2$ và kink. Thấy collateral hoặc bound thì là <b>limited commitment</b>, nghĩ tới <b>hạn mức</b>, không phải giá. <b>Asym info đổi giá, limited commitment đổi lượng</b> (đề s23 câu 11 hỏi đúng chỗ này).<br>
+Cô ghi trong notes: lúc recession người ta bất định hơn nên rơi vào collateralized borrowing nhiều hơn, làm $c$ giảm theo GDP (mpc tăng), giống asym info. Khủng hoảng nhà 2008 làm $c$ giảm <b>nhiều hơn mức GDP giảm</b> vì giá collateral rơi.</div>
+
+<h2 id="pool9">7c. Pool 9 lấy từ đâu (notes của cô)</h2>
+<p class="muted">Pool 9 là pool cuối, 15 câu × 1 điểm (câu 16 đến 19 data mobility đã bị bỏ). Nó rút từ ba file notes của cô: Chapter 9 notes, Chapter 10 notes (asymmetric information) và Chapter 10 notes (collateralized borrowing).</p>
+<div class="scroll"><table>
+<tr><th>Pool 9 câu</th><th>Nội dung</th><th>Nguồn trong notes</th></tr>
+<tr><td>1, 4, 7</td><td>bad borrower giảm thì spread giảm; $r_1$ tăng 1 điểm thì $r_2$ tăng hơn 1 điểm</td><td>asym info: $1+r_2=\dfrac{1+r_1}{a}$</td></tr>
+<tr><td>8</td><td>$r$ tăng thì lender lợi, borrower hại</td><td>Ch 9: borrower ở bên phải $E$, lender bên trái</td></tr>
+<tr><td>10, 14, 15</td><td>bad borrower hưởng lợi nhờ good borrower; vay đắt hơn gửi do credit market imperfection; welfare theorems fail nên policy hiệu quả hơn</td><td>asym info: "The welfare theorems fail if borrow at $r_2>r_1$"</td></tr>
+<tr><td>5</td><td>tăng nợ chính phủ giúp borrower tiêu nhiều hơn</td><td>asym info: chính phủ cho "vay" ở $r_1$ (tax cut hôm nay, tăng thuế sau cộng $r_1$)</td></tr>
+<tr><td>12</td><td>mpc lớn hơn, tác động recession lên welfare lớn hơn</td><td>asym info, phần Classical vs Keynesian: rủi ro tăng khi GDP giảm, số borrower tăng khi GDP giảm</td></tr>
+<tr><td>11, 13</td><td>collateral tăng khi bound hoặc không bound</td><td>collateralized borrowing</td></tr>
+<tr><td>2, 6, 9</td><td>trái phiếu trả $1+r$; cắt thuế 1 nghìn tỉ thì năm sau tăng 1.02 nghìn tỉ; lifetime budget constraint</td><td>Ch 9: PV, $c'=y'-t'+(1+r)s$, Ricardian</td></tr>
+<tr><td>3</td><td>chưa gán được nguồn</td><td>đối chiếu lại với đề</td></tr>
+</table></div>
 
 <h2 id="fc">8. Forecaster (Pool 6): over hay under</h2>
 <p>Forecaster tin Ch 9 (Ricardian). Thực tế là Ch 10. So sánh <b>có dấu</b>: dự báo <b>lớn hơn</b> số thật là <b>over</b>, <b>nhỏ hơn</b> là <b>under</b>. Viết hai số có dấu rồi hỏi "số nào lớn hơn", đừng so độ lớn.</p>
